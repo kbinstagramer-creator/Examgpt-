@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#f0f4ff">
-  <title>SK Vault • Light</title>
+  <title>SK Vault • ExamGPT</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <style>
     * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -110,7 +110,7 @@
     .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .g3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
 
-    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all 0.15s; box-shadow: var(--shadow); }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all 0.15s; }
     .stat-card:active { transform: scale(0.97); }
     .stat-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
     .stat-num { font-size: 22px; font-weight: 800; line-height: 1; }
@@ -186,46 +186,52 @@
 
     .divider { height: 1px; background: var(--border); margin: 16px 0; }
 
-    .note-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer; transition: all 0.15s; box-shadow: var(--shadow); }
-    .note-card:active { transform: scale(0.98); }
-    .note-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
-    .note-body { font-size: 12px; color: var(--muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .note-meta { font-size: 10px; color: var(--muted); margin-top: 8px; display: flex; justify-content: space-between; align-items: center; }
-
-    .link-row { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; align-items: center; gap: 11px; cursor: pointer; transition: border-color 0.15s; margin-bottom: 8px; box-shadow: var(--shadow); }
-    .link-row:active { border-color: var(--accent); }
-    .link-fav { width: 38px; height: 38px; border-radius: 10px; background: var(--card2); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
-
-    .chat-wrap { display: flex; flex-direction: column; height: 100%; min-height: 0; }
-    .chat-msgs { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 4px 0; -webkit-overflow-scrolling: touch; }
-    .bubble { max-width: 78%; padding: 10px 13px; border-radius: 14px; font-size: 13px; line-height: 1.55; word-break: break-word; }
-    .bubble.mine { align-self: flex-end; background: var(--accent); color: white; border-bottom-right-radius: 4px; }
-    .bubble.theirs { align-self: flex-start; background: var(--card2); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
-    .bubble-time { font-size: 9px; color: var(--muted); margin-top: 4px; text-align: right; }
-    .chat-box { display: flex; gap: 8px; padding: 10px 0 0; border-top: 1px solid var(--border); flex-shrink: 0; }
-    .chat-box input { flex: 1; background: var(--card2); border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 13px; font-size: 13px; color: var(--text); font-family: inherit; outline: none; }
-    .chat-box input:focus { border-color: var(--accent); }
-
-    .upload-area { border: 2px dashed var(--border); border-radius: 14px; padding: 32px 20px; text-align: center; cursor: pointer; transition: border-color 0.2s; display: flex; flex-direction: column; align-items: center; gap: 8px; background: var(--card2); }
-    .upload-area:active { border-color: var(--accent); }
-    .photo-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; }
-    .photo-item { aspect-ratio: 1; border-radius: 10px; overflow: hidden; position: relative; cursor: pointer; background: var(--card2); border: 1px solid var(--border); }
-    .photo-item img { width: 100%; height: 100%; object-fit: cover; }
-    .photo-over { position: absolute; inset: 0; background: rgba(0,0,0,0.4); opacity: 0; transition: opacity 0.2s; display: flex; align-items: flex-end; padding: 6px; justify-content: flex-end; }
-    .photo-item:active .photo-over { opacity: 1; }
-
-    .user-row { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; align-items: center; gap: 11px; margin-bottom: 8px; box-shadow: var(--shadow); }
-    .u-av { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: #fff; flex-shrink: 0; }
-    .badge { display: inline-flex; align-items: center; font-size: 9px; padding: 2px 8px; border-radius: 8px; font-weight: 700; }
-    .badge-owner { background: #fef3c7; color: #b45309; }
-    .badge-member { background: #dbeafe; color: #1e40af; }
-    .badge-you { background: #d1fae5; color: #065f46; }
-
-    .goal-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 15px; margin-bottom: 10px; box-shadow: var(--shadow); }
-    .prog-bar { height: 7px; background: var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 9px; }
-    .prog-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
-    .range-input { width: 100%; -webkit-appearance: none; appearance: none; height: 6px; background: var(--border); border-radius: 3px; outline: none; cursor: pointer; }
-    .range-input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); cursor: pointer; box-shadow: 0 2px 6px rgba(108,92,231,0.4); }
+    .ai-chat-container {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 400px;
+    }
+    .ai-chat-msgs {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ai-bubble {
+      max-width: 85%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      word-break: break-word;
+      animation: bubblePop 0.25s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    @keyframes bubblePop { from { opacity:0; transform: scale(0.9) translateY(6px); } to { opacity:1; transform: scale(1) translateY(0); } }
+    .ai-bubble.user { align-self: flex-end; background: var(--accent); color: white; border-bottom-right-radius: 4px; }
+    .ai-bubble.ai { align-self: flex-start; background: var(--card2); border: 1px solid var(--border); border-bottom-left-radius: 4px; color: var(--text); }
+    .ai-input-row {
+      display: flex;
+      gap: 8px;
+      padding: 10px 0 0;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+    .ai-input-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card2);
+      font-size: 13px;
+      outline: none;
+      color: var(--text);
+    }
+    .ai-input-row input:focus { border-color: var(--accent); }
+    .ai-input-row button { padding: 10px 16px; }
 
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);
@@ -243,577 +249,19 @@
     @keyframes slideUp { from { transform: translateY(40px); opacity:0; } to { transform: translateY(0); opacity:1; } }
     .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
     .modal-title { font-size: 17px; font-weight: 800; }
-    .modal-foot { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
     .xbtn { background: var(--card2); border: 1px solid var(--border); color: var(--muted); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; }
 
-    .finput { width: 100%; background: var(--card2); border: 1.5px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 14px; color: var(--text); font-family: inherit; outline: none; transition: border-color 0.15s; }
-    .finput:focus { border-color: var(--accent); }
-    .flabel { display: block; font-size: 11px; font-weight: 700; color: var(--text2); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 5px; }
-    .fg { margin-bottom: 12px; }
-    .frow { display: flex; gap: 10px; }
-    .frow .fg { flex: 1; }
+    .note-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer; transition: all 0.15s; box-shadow: var(--shadow); margin-bottom: 10px; }
+    .note-card:active { transform: scale(0.98); }
+    .note-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .note-body { font-size: 12px; color: var(--muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .note-meta { font-size: 10px; color: var(--muted); margin-top: 8px; display: flex; justify-content: space-between; align-items: center; }
 
-    .col-picker { display: flex; gap: 10px; flex-wrap: wrap; }
-    .col-dot { width: 26px; height: 26px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: transform 0.15s; }
-    .col-dot.sel { transform: scale(1.3); border-color: var(--text); }
+    .goal-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 15px; margin-bottom: 10px; box-shadow: var(--shadow); }
+    .prog-bar { height: 7px; background: var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 9px; }
+    .prog-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; background: var(--accent); }
 
-    .alert { border-radius: 10px; padding: 12px 14px; font-size: 12px; line-height: 1.7; margin-bottom: 14px; }
-    .alert-blue { background: #e0e7ff; border: 1px solid #c7d2fe; color: #1e3a8a; }
-
-    .pills { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; margin-bottom: 14px; padding-bottom: 3px; scrollbar-width: none; }
-    .pills::-webkit-scrollbar { display: none; }
-    .pill { padding: 6px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; cursor: pointer; border: none; font-family: inherit; white-space: nowrap; background: var(--card2); color: var(--muted); transition: all 0.15s; flex-shrink: 0; border: 1px solid var(--border); }
-    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-    .online-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100%{ opacity:1; } 50%{ opacity:0.4; } }
-
-    /* ===== EXAMGPT OVERLAY ===== */
-    #examgpt-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: #f0f4ff;
-      overflow-y: auto;
-      display: none;
-      padding: var(--safe-top) 0 var(--safe-bot);
-      animation: egSlideIn 0.35s cubic-bezier(0.16,1,0.3,1);
-    }
-    #examgpt-overlay.open { display: block; }
-    @keyframes egSlideIn {
-      from { opacity:0; transform: translateX(40px) scale(0.98); }
-      to { opacity:1; transform: translateX(0) scale(1); }
-    }
-
-    .eg-topbar {
-      background: linear-gradient(135deg, #6c5ce7, #8b5cf6);
-      color: white;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    .eg-topbar h2 { font-size: 18px; font-weight: 800; }
-    .eg-back-btn {
-      background: rgba(255,255,255,0.2);
-      border: 1px solid rgba(255,255,255,0.3);
-      color: white;
-      padding: 7px 14px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .eg-back-btn:active { transform: scale(0.95); }
-
-    .eg-hero {
-      background: linear-gradient(135deg, #6c5ce7, #8b5cf6);
-      color: white;
-      text-align: center;
-      padding: 50px 20px;
-    }
-    .eg-hero h1 { font-size: clamp(32px,7vw,60px); font-weight: 900; }
-    .eg-hero p { font-size: clamp(14px,3vw,22px); opacity: 0.9; margin-top: 8px; }
-    .eg-hero-btn {
-      margin-top: 20px;
-      padding: 12px 32px;
-      border: none;
-      border-radius: 30px;
-      background: white;
-      color: #6c5ce7;
-      font-weight: 800;
-      font-size: 16px;
-      cursor: pointer;
-      font-family: inherit;
-      transition: 0.2s;
-    }
-    .eg-hero-btn:active { transform: scale(0.95); }
-
-    .eg-welcome {
-      background: #ede9fe;
-      border-left: 4px solid #6c5ce7;
-      padding: 14px 20px;
-      margin: 20px 16px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .eg-welcome strong { color: #4c1d95; font-size: 15px; }
-    .eg-welcome span { color: #6d28d9; font-size: 13px; }
-
-    .eg-section {
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-    .eg-section-title { font-size: 20px; font-weight: 800; color: #4c1d95; margin-bottom: 4px; }
-    .eg-section-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
-
-    .eg-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .eg-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
-      animation: cardFloat 0.6s ease both;
-    }
-    .eg-card:nth-child(1) { animation-delay: 0.05s; }
-    .eg-card:nth-child(2) { animation-delay: 0.10s; }
-    .eg-card:nth-child(3) { animation-delay: 0.15s; }
-    .eg-card:nth-child(4) { animation-delay: 0.20s; }
-    .eg-card:nth-child(5) { animation-delay: 0.25s; }
-    .eg-card:nth-child(6) { animation-delay: 0.30s; }
-    .eg-card:nth-child(7) { animation-delay: 0.35s; }
-    .eg-card:nth-child(8) { animation-delay: 0.40s; }
-    @keyframes cardFloat { from { opacity:0; transform: translateY(30px) scale(0.95); } to { opacity:1; transform: translateY(0) scale(1); } }
-    .eg-card:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 28px rgba(108,92,231,0.12); }
-    .eg-card:active { transform: scale(0.97); }
-    .eg-card-icon { font-size: 28px; margin-bottom: 6px; }
-    .eg-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
-    .eg-card p { font-size: 11px; color: var(--muted); line-height: 1.5; }
-    .eg-tag {
-      display: inline-block;
-      background: #e0e7ff;
-      color: var(--accent);
-      font-size: 9px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 12px;
-      margin-top: 6px;
-    }
-
-    .eg-subjects {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .eg-subj {
-      background: var(--card2);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 6px 14px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text2);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .eg-subj:active { background: var(--accent); color: white; transform: scale(0.95); }
-
-    .eg-cta {
-      background: linear-gradient(135deg, #4c1d95, #6c5ce7);
-      color: white;
-      text-align: center;
-      padding: 30px 20px;
-      border-radius: 16px;
-      margin-top: 12px;
-    }
-    .eg-cta h3 { font-size: 22px; font-weight: 800; }
-    .eg-cta p { opacity: 0.85; font-size: 14px; margin: 6px 0 16px; }
-    .eg-cta-btn {
-      background: white;
-      color: #6c5ce7;
-      border: none;
-      padding: 12px 32px;
-      border-radius: 30px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      font-family: inherit;
-      transition: 0.2s;
-    }
-    .eg-cta-btn:active { transform: scale(0.95); }
-
-    .eg-footer {
-      text-align: center;
-      padding: 16px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .eg-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr;
-      gap: 8px;
-      background: linear-gradient(135deg, #6c5ce7, #8b5cf6);
-      color: white;
-      padding: 20px 16px;
-      margin: 0 0 16px;
-      border-radius: 12px;
-      text-align: center;
-    }
-    .eg-stat-num { font-size: 24px; font-weight: 900; }
-    .eg-stat-lbl { font-size: 10px; opacity: 0.8; }
-
-    /* ─── APK MODS ─── */
-    .apk-section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-top: 16px;
-      box-shadow: var(--shadow);
-    }
-    .apk-section h3 {
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .apk-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 200px;
-      overflow-y: auto;
-    }
-    .apk-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--card2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      animation: slideInLeft 0.3s ease both;
-    }
-    .apk-item .apk-icon { font-size: 24px; flex-shrink: 0; }
-    .apk-item .apk-info { flex: 1; min-width: 0; }
-    .apk-item .apk-info .apk-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .apk-item .apk-info .apk-meta { font-size: 10px; color: var(--muted); }
-    .apk-item .apk-actions { display: flex; gap: 5px; flex-shrink: 0; }
-    .apk-upload-area {
-      border: 2px dashed var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s;
-      background: var(--card2);
-      margin-top: 10px;
-    }
-    .apk-upload-area:active { border-color: var(--accent); transform: scale(0.98); }
-    .apk-upload-area .icon { font-size: 32px; opacity: 0.5; }
-    .apk-upload-area .label { font-size: 13px; font-weight: 600; color: var(--text2); margin-top: 4px; }
-    .apk-upload-area .sub { font-size: 11px; color: var(--muted); }
-
-    /* ─── AI CHAT ─── */
-    .ai-chat-container {
-      display: flex;
-      flex-direction: column;
-      height: 400px;
-      max-height: 60vh;
-    }
-    .ai-chat-msgs {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 4px 0;
-    }
-    .ai-bubble {
-      max-width: 80%;
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-size: 13px;
-      line-height: 1.5;
-      word-break: break-word;
-      animation: bubblePop 0.25s cubic-bezier(0.16,1,0.3,1) both;
-    }
-    @keyframes bubblePop { from { opacity:0; transform: scale(0.9) translateY(6px); } to { opacity:1; transform: scale(1) translateY(0); } }
-    .ai-bubble.user { align-self: flex-end; background: var(--accent); color: white; border-bottom-right-radius: 4px; }
-    .ai-bubble.ai { align-self: flex-start; background: var(--card2); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
-    .ai-input-row {
-      display: flex;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-      margin-top: 8px;
-    }
-    .ai-input-row input {
-      flex: 1;
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card2);
-      font-size: 13px;
-      outline: none;
-      color: var(--text);
-    }
-    .ai-input-row input:focus { border-color: var(--accent); }
-    .ai-loading {
-      display: inline-block;
-      width: 16px;
-      height: 16px;
-      border: 2px solid var(--border);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      animation: spin 0.6s linear infinite;
-    }
     @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* ─── FEATURE FILE UPLOAD ─── */
-    .feature-file-area { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
-    .feature-file-area .file-grid { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; max-height: 200px; overflow-y: auto; }
-    .feature-file-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--card2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      animation: slideInLeft 0.25s ease both;
-    }
-    .feature-file-item .fi-icon { font-size: 20px; flex-shrink: 0; }
-    .feature-file-item .fi-info { flex: 1; min-width: 0; }
-    .feature-file-item .fi-name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .feature-file-item .fi-meta { font-size: 9px; color: var(--muted); }
-    .feature-file-item .fi-actions { display: flex; gap: 4px; flex-shrink: 0; flex-wrap: wrap; }
-    .feature-upload-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px dashed var(--border);
-      background: var(--card2);
-      color: var(--text2);
-      transition: all 0.2s;
-      font-family: inherit;
-      width: 100%;
-      justify-content: center;
-    }
-    .feature-upload-btn:active { transform: scale(0.97); border-color: var(--accent); }
-    .feature-upload-btn .icon { font-size: 18px; }
-
-    /* ─── STUDY PLANNER ─── */
-    .planner-task-input { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
-    .planner-task-input input { flex: 1; min-width: 120px; }
-    .planner-task-input select { flex: 0 0 110px; }
-    .planner-item {
-      background: var(--card2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      animation: slideInLeft 0.3s ease both;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-    .planner-item .pl-name { font-weight: 600; font-size: 13px; flex: 1; }
-    .planner-item .pl-status { font-size: 11px; padding: 2px 8px; border-radius: 6px; font-weight: 600; }
-    .planner-item .pl-status.done { background: #d1fae5; color: var(--green); }
-    .planner-item .pl-status.pending { background: #fef3c7; color: var(--gold); }
-    .planner-item .pl-status.progress { background: #dbeafe; color: var(--accent); }
-    .planner-item .pl-actions { display: flex; gap: 4px; flex-shrink: 0; }
-
-    /* ─── CURRENT AFFAIRS ─── */
-    .news-feed {
-      max-height: 280px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding-right: 4px;
-    }
-    .news-feed .news-item {
-      background: var(--card2);
-      border-left: 3px solid var(--accent);
-      padding: 8px 10px;
-      border-radius: 4px 8px 8px 4px;
-      animation: slideInLeft 0.3s ease both;
-      font-size: 12px;
-      line-height: 1.5;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-    .news-feed .news-item:active { background: var(--card); }
-    .news-feed .news-item .news-time { font-size: 9px; color: var(--muted); display: block; margin-top: 3px; }
-    .news-feed .news-item .news-title { font-weight: 600; }
-    .news-feed .news-item .news-desc { color: var(--text2); }
-    .news-ticker {
-      background: var(--accent);
-      color: white;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 10px;
-      font-weight: 700;
-      display: inline-block;
-      margin-bottom: 6px;
-    }
-    .news-search-row { display: flex; gap: 6px; margin-bottom: 8px; }
-    .news-search-row input { flex: 1; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--card2); font-size: 12px; outline: none; color: var(--text); }
-    .news-search-row input:focus { border-color: var(--accent); }
-
-    /* ─── SUBJECT UPLOAD ─── */
-    .subject-upload-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 6px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .subject-upload-row .subj-label { font-size: 11px; font-weight: 600; color: var(--text2); }
-    .subject-upload-row .subj-upload-btn {
-      padding: 3px 10px;
-      font-size: 10px;
-      border-radius: 6px;
-      border: 1px dashed var(--border);
-      background: var(--card2);
-      cursor: pointer;
-      color: var(--muted);
-      transition: all 0.15s;
-      font-family: inherit;
-    }
-    .subject-upload-row .subj-upload-btn:active { border-color: var(--accent); transform: scale(0.95); }
-    .subject-upload-row .subj-file-list { font-size: 10px; color: var(--muted); display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
-    .subject-upload-row .subj-file-list .file-tag {
-      background: var(--card);
-      padding: 2px 6px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      font-size: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .subject-upload-row .subj-file-list .file-tag .view-link { color: var(--accent); cursor: pointer; font-weight: 600; }
-    .subject-upload-row .subj-file-list .file-tag .view-link:active { opacity: 0.6; }
-    .subject-upload-row .subj-file-list .file-tag .del-link { color: var(--red); cursor: pointer; }
-    .subject-upload-row .subj-file-list .file-tag .del-link:active { opacity: 0.6; }
-    .subject-upload-row .subj-file-list .file-tag .dl-link { color: var(--green); cursor: pointer; }
-    .subject-upload-row .subj-file-list .file-tag .dl-link:active { opacity: 0.6; }
-
-    /* ─── PDF VIEWER MODAL ─── */
-    .pdf-viewer-overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 9999;
-      display: flex; align-items: center; justify-content: center; padding: 20px;
-      animation: fadeOverlay 0.25s ease;
-    }
-    @keyframes fadeOverlay { from { opacity:0; } to { opacity:1; } }
-    .pdf-viewer-content {
-      background: white;
-      border-radius: 12px;
-      width: 95%;
-      max-width: 700px;
-      max-height: 90vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      animation: slideUp 0.3s cubic-bezier(0.16,1,0.3,1);
-    }
-    .pdf-viewer-content .pdf-header {
-      padding: 10px 16px;
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-shrink: 0;
-    }
-    .pdf-viewer-content .pdf-header .pdf-name { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 70%; }
-    .pdf-viewer-content .pdf-body {
-      flex: 1;
-      overflow: auto;
-      padding: 10px;
-      background: #f5f5f5;
-      min-height: 300px;
-      max-height: 70vh;
-    }
-    .pdf-viewer-content .pdf-body iframe, .pdf-viewer-content .pdf-body embed {
-      width: 100%;
-      height: 100%;
-      min-height: 400px;
-      border: none;
-      border-radius: 4px;
-    }
-    .pdf-viewer-content .pdf-body .file-preview {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      height: 100%;
-      min-height: 300px;
-      color: var(--muted);
-      text-align: center;
-      gap: 12px;
-    }
-    .pdf-viewer-content .pdf-body .file-preview .big-icon { font-size: 56px; opacity: 0.5; }
-    .pdf-viewer-content .pdf-footer {
-      padding: 8px 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      gap: 8px;
-      justify-content: flex-end;
-      flex-shrink: 0;
-      background: var(--card);
-    }
-
-    @keyframes slideInLeft {
-      from { opacity:0; transform: translateX(-10px); }
-      to { opacity:1; transform: translateX(0); }
-    }
-    .limit-badge {
-      display: inline-block;
-      background: #fef3c7;
-      color: #b45309;
-      padding: 2px 10px;
-      border-radius: 12px;
-      font-size: 10px;
-      font-weight: 700;
-    }
-
-    /* ─── SEARCH BAR ─── */
-    .search-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--card2);
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      margin-bottom: 12px;
-    }
-    .search-bar input {
-      background: transparent;
-      border: none;
-      outline: none;
-      font-size: 13px;
-      color: var(--text);
-      font-family: inherit;
-      flex: 1;
-      min-width: 0;
-    }
-    .search-bar input::placeholder { color: var(--muted); }
-    .search-bar .clear-btn { cursor: pointer; color: var(--muted); font-size: 14px; padding: 0 4px; }
-    .search-bar .clear-btn:active { opacity: 0.5; }
   </style>
 </head>
 <body>
@@ -821,7 +269,7 @@
   <div class="topbar">
     <div>
       <div class="page-title">📘 SK Vault</div>
-      <div class="page-sub">Welcome back, SK team members</div>
+      <div class="page-sub">Welcome back!</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <button class="btn btn-g btn-sm" onclick="doLogout()" style="padding:6px 12px;font-size:11px">🚪 Exit</button>
@@ -833,161 +281,14 @@
     <button class="nav-item" data-page="notes" onclick="goPage('notes')"><span class="nav-icon">📝</span><span class="nav-label">Notes</span></button>
     <button class="nav-item" data-page="goals" onclick="goPage('goals')"><span class="nav-icon">🎯</span><span class="nav-label">Goals</span></button>
     <button class="nav-item" data-page="chat" onclick="goPage('chat')"><span class="nav-icon">💬</span><span class="nav-label">Chat</span></button>
-    <button class="nav-item" data-page="more" onclick="goPage('more')"><span class="nav-icon">⋯</span><span class="nav-label">More</span></button>
+    <button class="nav-item" data-page="examgpt" onclick="goPage('examgpt')"><span class="nav-icon">✨</span><span class="nav-label">ExamGPT</span></button>
   </nav>
 </div>
 
-<!-- EXAMGPT OVERLAY -->
-<div id="examgpt-overlay">
-  <div class="eg-topbar">
-    <button class="eg-back-btn" onclick="closeExamGPT()">🔙 Back to SK Vault</button>
-    <h2>📚 ExamGPT</h2>
-  </div>
-  <div class="eg-hero">
-    <h1>ExamGPT</h1>
-    <p>AI se padhai karo — Hindi me!</p>
-    <button class="eg-hero-btn" onclick="document.getElementById('eg-features-section').scrollIntoView({behavior:'smooth'})">Start Free ✨</button>
-  </div>
-  <div class="eg-welcome">
-    <span style="font-size:24px">👋</span>
-    <div>
-      <strong>Welcome, SK Team!</strong><br>
-      <span>Aaj kya padhna hai? Apna subject choose karo 👇</span>
-    </div>
-  </div>
-  <div class="eg-stats" style="margin:0 16px 16px">
-    <div><div class="eg-stat-num">50K+</div><div class="eg-stat-lbl">Students</div></div>
-    <div><div class="eg-stat-num">1000+</div><div class="eg-stat-lbl">Notes & PDFs</div></div>
-    <div><div class="eg-stat-num">500+</div><div class="eg-stat-lbl">Video Lectures</div></div>
-    <div><div class="eg-stat-num">10 Yr</div><div class="eg-stat-lbl">PYQ Papers</div></div>
-  </div>
-  <div class="eg-section" id="eg-features-section">
-    <div class="eg-section-title">🚀 Kya kya milega?</div>
-    <div class="eg-section-sub">Sab kuch ek jagah — AI powered tools</div>
-    <div class="eg-grid">
-      <div class="eg-card" onclick="openFeature('ai')">
-        <div class="eg-card-icon">🤖</div>
-        <h3>AI Doubt Solver</h3>
-        <p>Koi bhi sawaal pucho — instant answer (ChatGPT powered)</p>
-        <span class="eg-tag">Most Popular</span>
-      </div>
-      <div class="eg-card" onclick="openFeature('noteslib')">
-        <div class="eg-card-icon">📝</div>
-        <h3>Notes Library</h3>
-        <p>Sabhi subjects ke notes ek jagah — Upload PDFs</p>
-        <span class="eg-tag">Free</span>
-      </div>
-      <div class="eg-card" onclick="openFeature('pyq')">
-        <div class="eg-card-icon">📄</div>
-        <h3>PYQ Papers</h3>
-        <p>Pichle 10 saal ke papers — Upload & Download</p>
-        <span class="eg-tag">New</span>
-      </div>
-      <div class="eg-card" onclick="openFeature('planner')">
-        <div class="eg-card-icon">🎯</div>
-        <h3>Study Planner</h3>
-        <p>Daily goals track karo — Upload resources</p>
-        <span class="eg-tag">Smart</span>
-      </div>
-      <div class="eg-card" onclick="openFeature('mocktest')">
-        <div class="eg-card-icon">✅</div>
-        <h3>Mock Tests</h3>
-        <p>AI generated practice tests — Upload test files</p>
-        <span class="eg-tag">AI Powered</span>
-      </div>
-      <div class="eg-card" onclick="openFeature('videos')">
-        <div class="eg-card-icon">🎬</div>
-        <h3>Video Lectures</h3>
-        <p>Top teachers ke videos — Upload links or files</p>
-        <span class="eg-tag">HD Quality</span>
-      </div>
-      <div class="eg-card" onclick="openFeature('formula')">
-        <div class="eg-card-icon">🔢</div>
-        <h3>Formula Sheet</h3>
-        <p>Important formulas, theorems — Upload PDFs</p>
-        <span class="eg-tag">Useful</span>
-      </div>
-      <div class="eg-card" onclick="openFeature('currentaffairs')">
-        <div class="eg-card-icon">🌍</div>
-        <h3>Current Affairs</h3>
-        <p>Daily news aur GK updates — Auto feed + Upload</p>
-        <span class="eg-tag">Daily Update</span>
-      </div>
-    </div>
-
-    <!-- Subjects with Upload, Download, View -->
-    <div style="margin-top:8px">
-      <div style="font-size:15px;font-weight:800;color:#4c1d95;margin-bottom:8px">📚 Subjects — Upload, View & Download</div>
-      <div id="subject-upload-container" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
-        <!-- rendered by JS -->
-      </div>
-    </div>
-
-    <!-- APK MODS -->
-    <div class="apk-section" id="apk-section">
-      <h3>📲 APK Mods Upload</h3>
-      <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Team members yahan APK mods upload kar sakte hain ya links share kar sakte hain (max 200MB)</div>
-      <div class="apk-list" id="apk-list"></div>
-      <div class="apk-upload-area" onclick="document.getElementById('apk-file-input').click()">
-        <div class="icon">📤</div>
-        <div class="label">Tap to upload APK</div>
-        <div class="sub">APK file (max 200MB)</div>
-      </div>
-      <input type="file" id="apk-file-input" accept=".apk" style="display:none" onchange="handleApkUpload(event)">
-      <div style="margin-top:8px;display:flex;gap:8px">
-        <input class="finput" id="apk-link-input" placeholder="https://example.com/app.apk" style="flex:1">
-        <button class="btn btn-p btn-sm" onclick="addApkLink()">Add Link</button>
-      </div>
-    </div>
-
-    <div class="eg-cta">
-      <h3>Padhai shuru karo aaj se! 🚀</h3>
-      <p>Free mein join karo — koi credit card nahi chahiye</p>
-      <button class="eg-cta-btn" onclick="document.getElementById('eg-features-section').scrollIntoView({behavior:'smooth'})">Abhi Shuru Karo ✨</button>
-    </div>
-    <div class="eg-footer">© 2026 ExamGPT — AI se padhai karo Hindi me 🇮🇳</div>
-  </div>
-</div>
-
-<!-- Toast -->
 <div id="toast-container"></div>
 
-<!-- Feature Modal -->
-<div id="feature-modal-overlay" class="modal-overlay" style="display:none;z-index:1100;" onclick="closeFeatureModal(event)">
-  <div class="modal" onclick="event.stopPropagation()" style="max-height:90vh;overflow-y:auto;">
-    <div class="modal-head">
-      <div class="modal-title" id="feature-modal-title">Feature</div>
-      <button class="xbtn" onclick="closeFeatureModal()">✕</button>
-    </div>
-    <div class="modal-body" id="feature-modal-body"></div>
-  </div>
-</div>
-
-<!-- PDF Viewer Modal -->
-<div id="pdf-viewer" class="pdf-viewer-overlay" style="display:none;" onclick="closePDFViewer(event)">
-  <div class="pdf-viewer-content" onclick="event.stopPropagation()">
-    <div class="pdf-header">
-      <span class="pdf-name" id="pdf-viewer-name">File.pdf</span>
-      <div style="display:flex;gap:6px">
-        <button class="btn btn-green btn-xs" id="pdf-download-btn" onclick="downloadViewedFile()">⬇ Download</button>
-        <button class="btn btn-d btn-xs" onclick="closePDFViewer()">✕ Close</button>
-      </div>
-    </div>
-    <div class="pdf-body" id="pdf-viewer-body">
-      <div class="file-preview">
-        <div class="big-icon">📄</div>
-        <div>Loading file preview...</div>
-      </div>
-    </div>
-    <div class="pdf-footer">
-      <span style="font-size:11px;color:var(--muted);flex:1" id="pdf-viewer-meta">Size: --</span>
-      <button class="btn btn-g btn-xs" onclick="closePDFViewer()">Close</button>
-    </div>
-  </div>
-</div>
-
 <script>
-// ─── MOTIVATIONAL QUOTES ───
+// ===== MOTIVATIONAL QUOTES =====
 const MOTIVATIONAL_QUOTES = [
   "Tum wahi ho jo tum sochte ho. — Buddha",
   "Safalta antim nahi hai, asafalta ghatak nahi hai: sahas ki nirantarta mayne rakhti hai. — Churchill",
@@ -998,1267 +299,388 @@ const MOTIVATIONAL_QUOTES = [
   "Aaj ka sangharsh kal ki safalta ki neenv hai.",
   "Jeet wahi hoti hai jahan haar se dar nahi lagta.",
   "Apne lakshya par dhyan do, raste ki badhaen apne aap hat jayengi.",
-  "Haar woh nahi jo gir jaye, haar woh hai jo uthna bhool jaye.",
-  "Safalta ki kunji hai apni galatiyon se seekhna.",
-  "Badi soch rakho, kyunki tum wahi paoge jo tum sochein.",
-  "Sangharsh hi tumhe majboot banata hai.",
-  "Aaj ka kal par bharosa mat karo, kyunki kal kabhi nahi aata.",
-  "Tumhari seema tumhari soch hai.",
-  "Sapne woh nahi jo tum sote hue dekho, balki woh jo tumhe sone na dein.",
-  "Apne aap par vishwas rakho, baaki sab apne aap ho jayega.",
-  "Har din ek nayi shuruaat hai.",
-  "Jo log haar maan lete hain, woh kabhi nahi jeet te.",
-  "Kathinaiyan wahan hoti hain jahan kamzori hoti hai.",
-  "Tum wahi bano jo tum banna chahte ho, der kabhi nahi hoti.",
-  "Safalta ka koi shortcut nahi, mehnat hi sachchi raah hai.",
-  "Apni galatiyon se daro mat, unse seekho.",
-  "Har subah ek naya avsar hai.",
-  "Tumhara vartaman tumhara bhavishya tay karta hai.",
-  "Jeet wahi hoti hai jahan haar se dar nahi lagta.",
-  "Khud ko badlo, duniya badal jayegi.",
-  "Asambhav shabd keval kamzoron ke liye hai.",
-  "Tumhari kahani tum khud likhte ho.",
-  "Sangharsh ke bina safalta adhoori hai."
+  "Success sirf safalta nahi, struggle ki journey hai.",
+  "Agar tum haar man jao toh haar pakki hai.",
+  "Pratyek din ek nayi shuruat hai."
 ];
-function getTodaysQuote() {
-  const now = new Date();
-  const start = new Date(2025, 0, 1);
-  const diffDays = Math.floor((now - start) / (1000 * 60 * 60 * 24));
-  return MOTIVATIONAL_QUOTES[diffDays % MOTIVATIONAL_QUOTES.length];
+
+const SUBJECTS = [
+  "📐 Mathematics", "🔬 Physics", "⚗️ Chemistry", 
+  "📚 English", "🌍 History", "🗺️ Geography",
+  "💻 Computer Science", "🎨 Art", "🎵 Music"
+];
+
+let currentPage = 'home';
+let chatMessages = [];
+let aiPromptCount = 0;
+const MAX_FREE_PROMPTS = 5;
+
+// ===== LOCAL STORAGE HELPERS =====
+function saveData(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
 }
 
-// ─── INDEXEDDB ───
-const DB_NAME='SKVaultLight', DB_VER=1, STORE='kv';
-let idb = null;
-function openDB() {
-  return new Promise((res,rej) => {
-    if(idb) return res(idb);
-    const req = indexedDB.open(DB_NAME, DB_VER);
-    req.onupgradeneeded = e => {
-      const db = e.target.result;
-      if(!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
-    };
-    req.onsuccess = e => { idb = e.target.result; res(idb); };
-    req.onerror = rej;
+function getData(key, defaultValue = null) {
+  const data = localStorage.getItem(key);
+  return data ? JSON.parse(data) : defaultValue;
+}
+
+// ===== TOAST NOTIFICATION =====
+function showToast(message, duration = 2000) {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = message;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), duration);
+}
+
+// ===== PAGE NAVIGATION =====
+function goPage(page) {
+  currentPage = page;
+  
+  // Update nav active state
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.classList.toggle('active', item.dataset.page === page);
   });
-}
-async function dbGet(key) {
-  const db = await openDB();
-  return new Promise((res,rej) => {
-    const tx = db.transaction(STORE,'readonly');
-    const req = tx.objectStore(STORE).get(key);
-    req.onsuccess = () => res(req.result ?? null);
-    req.onerror = rej;
-  });
-}
-async function dbSet(key, val) {
-  const db = await openDB();
-  return new Promise((res,rej) => {
-    const tx = db.transaction(STORE,'readwrite');
-    tx.objectStore(STORE).put(val, key);
-    tx.oncomplete = res;
-    tx.onerror = rej;
-  });
-}
-async function dbDel(key) {
-  const db = await openDB();
-  return new Promise((res,rej) => {
-    const tx = db.transaction(STORE,'readwrite');
-    tx.objectStore(STORE).delete(key);
-    tx.oncomplete = res;
-    tx.onerror = rej;
-  });
+
+  const pageBody = document.getElementById('page-body');
+  
+  if (page === 'home') renderHome(pageBody);
+  else if (page === 'notes') renderNotes(pageBody);
+  else if (page === 'goals') renderGoals(pageBody);
+  else if (page === 'chat') renderChat(pageBody);
+  else if (page === 'examgpt') renderExamGPT(pageBody);
 }
 
-// ─── STATE ───
-let S = {
-  page: 'home',
-  notes: [], photos: [], videos: [], goals: [], links: [], docs: [], msgs: [],
-  users: [], logs: [], apks: [],
-  counts: { notes:0, photos:0, videos:0, goals:0, links:0, docs:0, msgs:0 },
-  toast: '', toastTimer: null, modal: null, viewer: null, confirm: null,
-  session: { id: 'sk-team', name: 'SK Team Members', role: 'owner' },
-  aiMessages: [], openaiKey: '',
-  plannerTasks: [],
-  newsItems: [],
-  newsTimer: null,
-  pdfViewerData: null,
-  subjectSearch: '',
-};
-
-const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,5);
-const fmtD = d => new Date(d).toLocaleDateString('en-IN', { day:'numeric', month:'short' });
-const fmtTime = d => new Date(d).toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' });
-const escH = s => { if(!s) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
-const isOwner = () => true;
-const DAILY_LIMIT = 100;
-
-function getDailyUsage() {
-  const today = new Date().toDateString();
-  const stored = localStorage.getItem('sk_ai_usage');
-  if(stored) { try { const d=JSON.parse(stored); if(d.date===today) return d.count; } catch(e){} }
-  return 0;
-}
-function incrementDailyUsage() {
-  const today = new Date().toDateString();
-  let count = getDailyUsage() + 1;
-  localStorage.setItem('sk_ai_usage', JSON.stringify({ date: today, count: count }));
-  return count;
-}
-function getDailyLimitRemaining() { return Math.max(0, DAILY_LIMIT - getDailyUsage()); }
-
-// ─── DATA LOADING ───
-async function loadCounts() {
-  const [a,b,c,d,e,f,g] = await Promise.all([
-    dbGet('ids:notes'), dbGet('ids:photos'), dbGet('ids:videos'),
-    dbGet('ids:goals'), dbGet('ids:links'), dbGet('ids:docs'), dbGet('messages')
-  ]);
-  S.counts = { notes:(a||[]).length, photos:(b||[]).length, videos:(c||[]).length,
-    goals:(d||[]).length, links:(e||[]).length, docs:(f||[]).length, msgs:(g||[]).length };
-}
-async function loadApks() { S.apks = await dbGet('apks') || []; }
-async function loadPlanner() { S.plannerTasks = await dbGet('planner_tasks') || []; }
-async function loadNews() { S.newsItems = await dbGet('news_items') || []; }
-
-async function loadPageData(page) {
-  if(page === 'home') { await loadCounts(); await loadApks(); await loadPlanner(); await loadNews(); return; }
-  if(page === 'notes') {
-    const ids = await dbGet('ids:notes')||[];
-    const items = (await Promise.all(ids.map(id => dbGet('note:'+id)))).filter(Boolean);
-    S.notes = items.sort((a,b) => b.ts - a.ts);
-  } else if(page === 'photos') {
-    const ids = await dbGet('ids:photos')||[];
-    const items = (await Promise.all(ids.map(id => dbGet('photo:'+id)))).filter(Boolean);
-    S.photos = items.sort((a,b) => b.ts - a.ts);
-  } else if(page === 'videos') {
-    const ids = await dbGet('ids:videos')||[];
-    const items = (await Promise.all(ids.map(id => dbGet('video:'+id)))).filter(Boolean);
-    S.videos = items.sort((a,b) => b.ts - a.ts);
-  } else if(page === 'goals') {
-    const ids = await dbGet('ids:goals')||[];
-    const items = (await Promise.all(ids.map(id => dbGet('goal:'+id)))).filter(Boolean);
-    S.goals = items.sort((a,b) => b.ts - a.ts);
-  } else if(page === 'links') {
-    const ids = await dbGet('ids:links')||[];
-    const items = (await Promise.all(ids.map(id => dbGet('link:'+id)))).filter(Boolean);
-    S.links = items.sort((a,b) => b.ts - a.ts);
-  } else if(page === 'docs') {
-    const ids = await dbGet('ids:docs')||[];
-    const items = (await Promise.all(ids.map(id => dbGet('doc:'+id)))).filter(Boolean);
-    S.docs = items.sort((a,b) => b.ts - a.ts);
-  } else if(page === 'chat') {
-    S.msgs = await dbGet('messages')||[];
-  }
-  await loadCounts();
-}
-
-// ─── RENDER ───
-function render() {
-  const body = document.getElementById('page-body');
-  if(!body) return;
-  body.innerHTML = renderPage(S.page);
-  document.querySelectorAll('.nav-item').forEach(el => {
-    el.classList.toggle('active', el.dataset.page === S.page || (S.page==='more' && el.dataset.page==='more'));
-  });
-  const tc = document.getElementById('toast-container');
-  if(S.toast) {
-    tc.innerHTML = `<div class="toast">${S.toast}</div>`;
-    if(S.toastTimer) clearTimeout(S.toastTimer);
-    S.toastTimer = setTimeout(() => { S.toast = ''; render(); }, 2800);
-  } else tc.innerHTML = '';
-  const existingModal = document.querySelector('.modal-overlay:not(#feature-modal-overlay)');
-  if(existingModal) existingModal.remove();
-  if(S.modal) {
-    const overlay = document.createElement('div');
-    overlay.className = 'modal-overlay';
-    overlay.innerHTML = renderModal(S.modal);
-    overlay.addEventListener('click', (e) => { if(e.target === overlay) { S.modal = null; render(); } });
-    document.body.appendChild(overlay);
-  }
-  renderApkList();
-  renderSubjectUploads();
-}
-function renderPage(p) {
-  if(p==='home') return renderHome();
-  if(p==='notes') return renderNotes();
-  if(p==='photos') return renderPhotos();
-  if(p==='videos') return renderVideos();
-  if(p==='goals') return renderGoals();
-  if(p==='links') return renderLinks();
-  if(p==='docs') return renderDocs();
-  if(p==='chat') return renderChat();
-  if(p==='more') return renderMore();
-  return '';
-}
-
-function renderHome() {
-  const c = S.counts, quote = getTodaysQuote();
-  const stats = [
-    { icon:'📝', label:'Notes', val:c.notes, col:'#6c5ce7', bg:'#ede9fe', p:'notes' },
-    { icon:'🖼️', label:'Photos', val:c.photos, col:'#06b6d4', bg:'#cffafe', p:'photos' },
-    { icon:'🎯', label:'Goals', val:c.goals, col:'#10b981', bg:'#d1fae5', p:'goals' },
-    { icon:'🔗', label:'Links', val:c.links, col:'#f59e0b', bg:'#fef3c7', p:'links' },
-    { icon:'📁', label:'Docs', val:c.docs, col:'#ef4444', bg:'#fee2e2', p:'docs' },
-    { icon:'💬', label:'Msgs', val:c.msgs, col:'#8b5cf6', bg:'#ede9fe', p:'chat' },
-  ];
-  const quick = [
-    { icon:'📝', label:'New Note', p:'notes', col:'#6c5ce7' },
-    { icon:'🖼️', label:'Photo', p:'photos', col:'#06b6d4' },
-    { icon:'🎯', label:'Goal', p:'goals', col:'#10b981' },
-    { icon:'🔗', label:'Link', p:'links', col:'#f59e0b' },
-    { icon:'📁', label:'Doc', p:'docs', col:'#ef4444' },
-    { icon:'🎬', label:'Video', p:'videos', col:'#ec4899' },
-  ];
-  return `
+// ===== HOME PAGE =====
+function renderHome(container) {
+  const quote = MOTIVATIONAL_QUOTES[Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length)];
+  
+  container.innerHTML = `
     <div class="motivation-banner">
-      <div class="quote-icon">💡</div>
-      <div><div class="quote-text">“${quote}”</div><div class="quote-author">🌟 Daily Motivation • SK Team</div></div>
+      <div class="quote-icon">✨</div>
+      <div>
+        <div class="quote-text">"${quote}"</div>
+      </div>
     </div>
-    <div class="card" style="margin-bottom:16px">
-      <div style="font-size:28px;margin-bottom:4px">👋</div>
-      <div style="font-size:17px;font-weight:800;margin-bottom:4px">Welcome back, SK team members!</div>
-      <div style="font-size:12px;color:var(--muted);line-height:1.7">Notes, photos, goals, links, docs — sab yahan safe hain. Let's grow together!</div>
-    </div>
-    <div class="g2" style="margin-bottom:16px">
-      ${stats.map(s => `<div class="stat-card" onclick="goPage('${s.p}')"><div class="stat-icon" style="background:${s.bg}">${s.icon}</div><div><div class="stat-num" style="color:${s.col}">${s.val}</div><div class="stat-lbl">${s.label}</div></div></div>`).join('')}
-    </div>
-    <div style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:10px">⚡ Quick Actions</div>
-    <div class="g3" style="margin-bottom:16px">
-      ${quick.map(q => `<div class="card-sm" style="cursor:pointer;display:flex;align-items:center;gap:9px" onclick="goPage('${q.p}')"><div style="width:34px;height:34px;border-radius:9px;background:${q.col}18;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0">${q.icon}</div><div style="font-size:11px;font-weight:600">${q.label}</div></div>`).join('')}
-    </div>
-    <div class="alert alert-blue" style="margin-top:14px">💡 Data IndexedDB mein save hota hai — app band karo ya back karo, data safe rahega.</div>
-    <div style="margin-top:20px;border-top:1px solid var(--border);padding-top:16px">
-      <button onclick="openExamGPT()" style="width:100%;padding:16px;background:linear-gradient(135deg,#6c5ce7,#8b5cf6);border:none;border-radius:14px;color:white;font-size:18px;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 16px rgba(108,92,231,0.3)">📚 Open ExamGPT ✨</button>
-    </div>
-  `;
-}
-
-function renderNotes() {
-  const list = S.notes.map(n => `
-    <div class="note-card" onclick="openModal('edit_note',{id:'${n.id}'})">
-      <div class="note-title">${escH(n.title)}</div>
-      ${n.body ? `<div class="note-body">${escH(n.body)}</div>` : ''}
-      <div class="note-meta"><span>${escH(n.author||'—')} • ${fmtD(n.ts)}</span><span style="color:var(--red);cursor:pointer" onclick="event.stopPropagation();delNote('${n.id}')">🗑</span></div>
-    </div>
-  `).join('');
-  return `
-    <div class="sec-head"><div><div class="sec-title">📝 Notes</div><div class="sec-count">${S.notes.length}</div></div><button class="btn btn-p btn-sm" onclick="openModal('add_note')">+ New</button></div>
-    ${S.notes.length===0?`<div class="empty"><div class="empty-icon">📝</div><div class="empty-txt">Koi note nahi</div><button class="btn btn-p" style="margin-top:14px" onclick="openModal('add_note')">+ Pehla Note</button></div>`:`<div class="g2">${list}</div>`}
-  `;
-}
-function renderPhotos() {
-  const items = S.photos.map(p => `<div class="photo-item" onclick="openViewer('${p.id}')"><img src="${p.data}" alt="" loading="lazy"><div class="photo-over"><span style="color:#fff;font-size:18px;cursor:pointer" onclick="event.stopPropagation();delPhoto('${p.id}')">🗑</span></div></div>`).join('');
-  return `
-    <div class="sec-head"><div><div class="sec-title">🖼️ Photos</div><div class="sec-count">${S.photos.length}</div></div><button class="btn btn-p btn-sm" onclick="triggerPhotoUpload()">+ Upload</button></div>
-    <input type="file" id="photo-input" accept="image/*" multiple style="display:none" onchange="handlePhotoUpload(event)">
-    ${S.photos.length===0?`<div class="upload-area" onclick="triggerPhotoUpload()"><div style="font-size:40px;opacity:0.4">🖼️</div><div style="font-size:14px;font-weight:700">Tap to upload</div></div>`:`<div class="photo-grid">${items}<div class="photo-item" style="border:2px dashed var(--border);cursor:pointer" onclick="triggerPhotoUpload()"><div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:26px;opacity:0.4">➕</div></div></div>`}
-  `;
-}
-function renderVideos() {
-  const list = S.videos.map(v => `
-    <div class="card" style="padding:0;overflow:hidden;cursor:pointer" onclick="window.open('${v.url}','_blank')">
-      <div style="height:100px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:32px">▶️</div>
-      <div style="padding:10px"><div style="font-weight:700">${escH(v.title)}</div><div style="font-size:10px;color:var(--muted)">${escH(v.author)} • ${fmtD(v.ts)}</div><button class="btn btn-d btn-xs" style="margin-top:6px" onclick="event.stopPropagation();delVideo('${v.id}')">Del</button></div>
-    </div>
-  `).join('');
-  return `
-    <div class="sec-head"><div><div class="sec-title">🎬 Videos</div><div class="sec-count">${S.videos.length}</div></div><button class="btn btn-p btn-sm" onclick="openModal('add_video')">+ Add</button></div>
-    ${S.videos.length===0?`<div class="empty"><div class="empty-icon">🎬</div><div class="empty-txt">Koi video nahi</div><button class="btn btn-p" style="margin-top:14px" onclick="openModal('add_video')">+ Pehla Video</button></div>`:`<div class="g2">${list}</div>`}
-  `;
-}
-function renderGoals() {
-  const pct = g => Math.min(Math.round((g.current/g.target)*100),100);
-  const list = S.goals.map(g => {
-    const p = pct(g);
-    return `<div class="goal-card"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><div><div style="font-weight:700">${escH(g.title)}</div><div style="font-size:11px;color:var(--muted)">${g.cat} • ${g.current}/${g.target} ${g.unit}</div></div><div style="font-weight:800;color:${p>=100?'var(--green)':'var(--accent)'}">${p}%</div></div><div class="prog-bar"><div class="prog-fill" style="width:${p}%;background:${p>=100?'var(--green)':'var(--accent)'}"></div></div><div style="display:flex;gap:6px;margin-top:6px"><input type="range" class="range-input" style="flex:1" min="0" max="${g.target}" value="${g.current}" oninput="updateGoalProg('${g.id}',this.value,${g.target})"><button class="btn btn-d btn-xs" onclick="delGoal('${g.id}')">Del</button></div></div>`;
-  }).join('');
-  return `
-    <div class="sec-head"><div><div class="sec-title">🎯 Goals</div><div class="sec-count">${S.goals.length}</div></div><button class="btn btn-p btn-sm" onclick="openModal('add_goal')">+ Add</button></div>
-    ${S.goals.length===0?`<div class="empty"><div class="empty-icon">🎯</div><div class="empty-txt">Koi goal nahi</div><button class="btn btn-p" style="margin-top:14px" onclick="openModal('add_goal')">+ Pehla Goal</button></div>`:list}
-  `;
-}
-function renderLinks() {
-  const list = S.links.map(l => `<div class="link-row" onclick="window.open('${l.url}','_blank')"><div class="link-fav">🔗</div><div style="flex:1;min-width:0"><div style="font-weight:700">${escH(l.title)}</div><div style="font-size:10px;color:var(--muted)">${escH(l.url.replace(/^https?:\/\//,'').slice(0,30))}</div></div><span style="color:var(--red);cursor:pointer" onclick="event.stopPropagation();delLink('${l.id}')">🗑</span></div>`).join('');
-  return `
-    <div class="sec-head"><div><div class="sec-title">🔗 Links</div><div class="sec-count">${S.links.length}</div></div><button class="btn btn-p btn-sm" onclick="openModal('add_link')">+ Add</button></div>
-    ${S.links.length===0?`<div class="empty"><div class="empty-icon">🔗</div><div class="empty-txt">Koi link nahi</div><button class="btn btn-p" style="margin-top:14px" onclick="openModal('add_link')">+ Pehla Link</button></div>`:list}
-  `;
-}
-function renderDocs() {
-  const list = S.docs.map(d => `<div class="link-row" style="cursor:default"><div class="link-fav">📁</div><div style="flex:1;min-width:0"><div style="font-weight:700">${escH(d.name)}</div><div style="font-size:10px;color:var(--muted)">${fmtSize(d.size||0)} • ${fmtD(d.ts)}</div></div><div style="display:flex;gap:4px"><button class="btn btn-green btn-xs" onclick="downloadDoc('${d.id}')">⬇</button><button class="btn btn-d btn-xs" onclick="delDoc('${d.id}')">🗑</button></div></div>`).join('');
-  return `
-    <div class="sec-head"><div><div class="sec-title">📁 Docs</div><div class="sec-count">${S.docs.length}</div></div><button class="btn btn-p btn-sm" onclick="triggerDocUpload()">+ Upload</button></div>
-    <input type="file" id="doc-input" multiple style="display:none" onchange="handleDocUpload(event)">
-    ${S.docs.length===0?`<div class="upload-area" onclick="triggerDocUpload()"><div style="font-size:40px;opacity:0.4">📁</div><div style="font-weight:700">Tap to upload</div></div>`:list}
-  `;
-}
-function renderChat() {
-  const msgs = S.msgs.map(m => `<div style="display:flex;flex-direction:column;align-items:${m.senderId==='sk-team'?'flex-end':'flex-start'}"><div class="bubble ${m.senderId==='sk-team'?'mine':'theirs'}">${m.senderId!=='sk-team'?`<div style="font-size:10px;font-weight:700;color:var(--accent)">${escH(m.sender)}</div>`:''}<div>${escH(m.text)}</div><div class="bubble-time">${fmtTime(m.ts)}</div></div></div>`).join('');
-  return `
-    <div class="chat-wrap"><div style="display:flex;align-items:center;gap:6px;margin-bottom:10px"><span class="online-dot"></span><span style="font-size:12px;color:var(--muted)">Live Chat • ${S.msgs.length}</span></div><div class="chat-msgs" id="chat-msgs">${msgs||`<div class="empty"><div class="empty-icon">💬</div><div class="empty-txt">Pehla message bhejo</div></div>`}</div><div class="chat-box"><input id="chat-input" placeholder="Message..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendMsg();}"><button class="btn btn-p btn-sm" onclick="sendMsg()">Send</button></div></div>
-  `;
-}
-function renderMore() {
-  return `<div class="sec-head"><div class="sec-title">⋯ More</div></div><div class="g2"><div class="card-sm" onclick="goPage('photos')">🖼️ Photos</div><div class="card-sm" onclick="goPage('videos')">🎬 Videos</div><div class="card-sm" onclick="goPage('links')">🔗 Links</div><div class="card-sm" onclick="goPage('docs')">📁 Docs</div><div class="card-sm" onclick="goPage('admin')">⚙️ Admin</div><div class="card-sm" onclick="goPage('activity')">📊 Activity</div></div>`;
-}
-
-// ─── MODALS ───
-function renderModal(m) {
-  if(!m) return '';
-  if(m.type==='add_note'||m.type==='edit_note') return renderNoteModal(m);
-  if(m.type==='add_video') return renderVideoModal();
-  if(m.type==='add_goal'||m.type==='edit_goal') return renderGoalModal(m);
-  if(m.type==='add_link') return renderLinkModal();
-  return `<div class="modal"><div class="modal-head"><div class="modal-title">Modal</div><button class="xbtn" onclick="S.modal=null;render()">✕</button></div><div class="modal-body">Content</div></div>`;
-}
-function renderNoteModal(m) {
-  const id = m.data?.id, note = id ? S.notes.find(n=>n.id===id) : null;
-  return `<div class="modal"><div class="modal-head"><div class="modal-title">${note?'Edit Note':'New Note'}</div><button class="xbtn" onclick="S.modal=null;render()">✕</button></div><div class="modal-body"><input type="hidden" id="n-id" value="${id||''}"><div class="fg"><label class="flabel">Title</label><input class="finput" id="n-title" value="${escH(note?.title||'')}"></div><div class="fg"><label class="flabel">Body</label><textarea class="finput" id="n-body">${escH(note?.body||'')}</textarea></div><div class="fg"><label class="flabel">Tag</label><input class="finput" id="n-tag" value="${escH(note?.tag||'')}"></div></div><div class="modal-foot"><button class="btn btn-g" onclick="S.modal=null;render()">Cancel</button><button class="btn btn-p" onclick="saveNote()">Save</button></div></div>`;
-}
-function renderVideoModal() {
-  return `<div class="modal"><div class="modal-head"><div class="modal-title">Add Video</div><button class="xbtn" onclick="S.modal=null;render()">✕</button></div><div class="modal-body"><div class="fg"><label class="flabel">Title</label><input class="finput" id="v-title"></div><div class="fg"><label class="flabel">URL</label><input class="finput" id="v-url" placeholder="https://..."></div><div class="fg"><label class="flabel">Category</label><input class="finput" id="v-cat" value="Study"></div></div><div class="modal-foot"><button class="btn btn-g" onclick="S.modal=null;render()">Cancel</button><button class="btn btn-p" onclick="saveVideo()">Save</button></div></div>`;
-}
-function renderGoalModal(m) {
-  const id = m.data?.id, g = id ? S.goals.find(x=>x.id===id) : null;
-  return `<div class="modal"><div class="modal-head"><div class="modal-title">${g?'Edit Goal':'New Goal'}</div><button class="xbtn" onclick="S.modal=null;render()">✕</button></div><div class="modal-body"><input type="hidden" id="g-id" value="${id||''}"><div class="fg"><label class="flabel">Title</label><input class="finput" id="g-title" value="${escH(g?.title||'')}"></div><div class="frow"><div class="fg"><label class="flabel">Target</label><input class="finput" id="g-target" type="number" value="${g?.target||100}"></div><div class="fg"><label class="flabel">Current</label><input class="finput" id="g-current" type="number" value="${g?.current||0}"></div></div><div class="fg"><label class="flabel">Unit</label><input class="finput" id="g-unit" value="${escH(g?.unit||'%')}"></div><div class="fg"><label class="flabel">Category</label><input class="finput" id="g-cat" value="${escH(g?.cat||'Study')}"></div></div><div class="modal-foot"><button class="btn btn-g" onclick="S.modal=null;render()">Cancel</button><button class="btn btn-p" onclick="saveGoal()">Save</button></div></div>`;
-}
-function renderLinkModal() {
-  return `<div class="modal"><div class="modal-head"><div class="modal-title">Add Link</div><button class="xbtn" onclick="S.modal=null;render()">✕</button></div><div class="modal-body"><div class="fg"><label class="flabel">Title</label><input class="finput" id="l-title"></div><div class="fg"><label class="flabel">URL</label><input class="finput" id="l-url" placeholder="https://"></div><div class="fg"><label class="flabel">Category</label><input class="finput" id="l-cat" value="Study"></div></div><div class="modal-foot"><button class="btn btn-g" onclick="S.modal=null;render()">Cancel</button><button class="btn btn-p" onclick="saveLink()">Save</button></div></div>`;
-}
-
-// ─── ACTIONS ───
-window.goPage = async (p) => { S.page = p; await loadPageData(p); render(); if(p==='chat'){const el=document.getElementById('chat-msgs'); if(el) el.scrollTop=el.scrollHeight;} };
-window.openModal = (type, data) => { S.modal = { type, data }; render(); };
-window.closeModal = () => { S.modal = null; render(); };
-
-window.openExamGPT = () => {
-  const overlay = document.getElementById('examgpt-overlay');
-  overlay.classList.add('open');
-  overlay.style.display = 'block';
-  document.getElementById('app').style.display = 'none';
-  overlay.scrollTop = 0;
-  loadApks().then(() => { renderApkList(); renderSubjectUploads(); });
-  loadPlanner(); loadNews();
-  startNewsTicker();
-  // Set auto-update at 1 AM
-  scheduleNewsUpdate();
-};
-window.closeExamGPT = () => {
-  const overlay = document.getElementById('examgpt-overlay');
-  overlay.classList.remove('open');
-  overlay.style.display = 'none';
-  document.getElementById('app').style.display = 'block';
-  closeFeatureModal();
-  stopNewsTicker();
-};
-
-// ─── NEWS TICKER (1 per minute + 1 AM daily update) ───
-const NEWS_SAMPLES = [
-  "🇮🇳 India launches new satellite, GSLV rocket successfully placed in orbit.",
-  "📊 Budget 2026: New tax slabs announced, focus on infrastructure.",
-  "🌍 Global Climate Summit: 50 countries agree on emission targets.",
-  "🏛️ Supreme Court hearing on landmark case today.",
-  "📈 Sensex crosses 85,000 for the first time.",
-  "🎓 NEET 2026 results to be announced next week.",
-  "💻 India's digital economy to reach $1 trillion by 2027.",
-  "🌾 Farmers' protest: Government invites talks.",
-  "🏏 India wins cricket series against Australia.",
-  "📱 5G coverage expands to 500 more cities.",
-  "🌧️ Monsoon arrives early in Kerala.",
-  "🚀 ISRO announces Chandrayaan-4 mission details.",
-  "📚 CBSE announces board exam date sheet for 2027.",
-  "💰 RBI keeps repo rate unchanged at 6.5%.",
-  "🧬 New COVID-19 variant detected, says WHO.",
-  "🏛️ Parliament passes new education bill.",
-  "🎬 Bollywood film sets new box office record.",
-  "📊 Unemployment rate drops to 6.2%.",
-  "🌍 India hosts G20 summit next month.",
-  "🏥 New healthcare scheme launched for senior citizens.",
-  "📱 Digital India: 5G services now in 100 cities.",
-  "🌾 Monsoon rains cover entire country.",
-  "🎓 IITs announce new courses for AI and data science.",
-  "💰 Gold prices hit record high.",
-  "🏏 India reaches World Cup semi-finals.",
-  "📚 National Education Policy implemented across all states.",
-  "💻 Google announces $10 billion investment in India.",
-  "🌍 COP30 conference to be held in India.",
-  "🏛️ Supreme Court rules on EVM controversy.",
-  "📈 Stock market rally continues for 5th consecutive day.",
-  "🌾 Kharif crop production increases by 5% this year.",
-  "🎓 JEE Advanced 2026 results declared.",
-  "💼 India's GDP grows at 7.2% in Q1 2026.",
-  "🏏 Virat Kohli scores 100th international century.",
-  "📱 Samsung launches new foldable phone in India.",
-  "🌍 WHO declares new health guidelines for schools.",
-  "📚 UPSC Prelims 2026 date announced.",
-  "💰 Crypto regulations tightened by RBI.",
-  "🏛️ State elections results to be announced tomorrow.",
-  "🎬 Netflix announces 10 new Indian originals.",
-  "📊 Inflation drops to 4.5%.",
-  "🌾 PM launches new crop insurance scheme.",
-  "🎓 IIT Bombay tops ranking again.",
-  "💻 Microsoft announces AI research center in India.",
-  "🏏 India wins T20 series against England.",
-  "📱 Jio launches 6G trial in select cities.",
-  "🌍 G7 summit begins in Italy.",
-  "📚 NCERT releases new textbooks for 2026-27.",
-  "💰 Sensex hits all-time high of 90,000.",
-  "🏛️ New criminal laws come into effect.",
-  "🎬 Bollywood movie 'RRR 2' announced."
-];
-
-let newsInterval = null;
-let newsUpdateTimeout = null;
-
-function startNewsTicker() {
-  stopNewsTicker();
-  // Add initial news if empty
-  if(S.newsItems.length === 0) {
-    // Add 3 sample news
-    for(let i=0; i<3; i++) addNewsItem();
-  }
-  renderNewsFeed();
-  // Then every 1 minute
-  newsInterval = setInterval(addNewsItem, 60000);
-}
-function stopNewsTicker() {
-  if(newsInterval) { clearInterval(newsInterval); newsInterval = null; }
-  if(newsUpdateTimeout) { clearTimeout(newsUpdateTimeout); newsUpdateTimeout = null; }
-}
-function scheduleNewsUpdate() {
-  // Schedule at 1 AM daily
-  const now = new Date();
-  const tomorrow = new Date(now);
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  tomorrow.setHours(1, 0, 0, 0);
-  const msUntil = tomorrow - now;
-  if(newsUpdateTimeout) clearTimeout(newsUpdateTimeout);
-  newsUpdateTimeout = setTimeout(() => {
-    // Add a special daily news batch
-    for(let i=0; i<5; i++) addNewsItem();
-    showToast('📰 Daily news update at 1 AM!');
-    scheduleNewsUpdate(); // reschedule
-  }, msUntil > 0 ? msUntil : 1000);
-}
-function addNewsItem() {
-  const sample = NEWS_SAMPLES[Math.floor(Math.random() * NEWS_SAMPLES.length)];
-  const item = { id: uid(), title: sample, ts: Date.now() };
-  S.newsItems.unshift(item);
-  if(S.newsItems.length > 200) S.newsItems.pop();
-  dbSet('news_items', S.newsItems);
-  renderNewsFeed();
-}
-async function renderNewsFeed() {
-  const container = document.getElementById('news-feed-container');
-  if(!container) return;
-  const items = S.newsItems || [];
-  const search = S.subjectSearch || '';
-  const filtered = search ? items.filter(n => n.title.toLowerCase().includes(search.toLowerCase())) : items;
-  if(filtered.length === 0) {
-    container.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:10px 0">' + (search ? 'No news matching "'+escH(search)+'"' : 'No news yet. Wait for updates...') + '</div>';
-    return;
-  }
-  container.innerHTML = filtered.slice(0, 50).map((n, i) => `
-    <div class="news-item" style="animation-delay:${i*0.015}s" onclick="showToast('📰 ${escH(n.title)}')">
-      <div class="news-title">${escH(n.title)}</div>
-      <div class="news-time">🕐 ${fmtTime(n.ts)}</div>
-    </div>
-  `).join('');
-}
-
-// ─── SUBJECT UPLOADS ───
-const SUBJECTS = ['Mathematics', 'Science', 'Social Science', 'English', 'Hindi', 'Chemistry', 'Biology', 'Physics', 'Computer', 'Economics', 'History', 'Geography'];
-const SUBJ_ICONS = { 'Mathematics':'🔢', 'Science':'🔬', 'Social Science':'🌍', 'English':'📖', 'Hindi':'📕', 'Chemistry':'⚗️', 'Biology':'🧬', 'Physics':'⚡', 'Computer':'💻', 'Economics':'📊', 'History':'🏛️', 'Geography':'🗺️' };
-
-async function getSubjectFiles(subject) {
-  const key = 'subj_files_' + subject;
-  return await dbGet(key) || [];
-}
-async function setSubjectFiles(subject, files) {
-  const key = 'subj_files_' + subject;
-  await dbSet(key, files);
-}
-
-async function renderSubjectUploads() {
-  const container = document.getElementById('subject-upload-container');
-  if(!container) return;
-  const search = S.subjectSearch || '';
-  let html = '';
-  const filteredSubjects = search ? SUBJECTS.filter(s => s.toLowerCase().includes(search.toLowerCase())) : SUBJECTS;
-  if(filteredSubjects.length === 0) {
-    container.innerHTML = `<div style="font-size:13px;color:var(--muted);padding:8px 0">No subjects match "${escH(search)}"</div>`;
-    return;
-  }
-  for(const sub of filteredSubjects) {
-    const files = await getSubjectFiles(sub);
-    const subSearch = search.toLowerCase();
-    const fileMatches = files.filter(f => f.name.toLowerCase().includes(subSearch));
-    const displayFiles = search ? fileMatches : files;
-    html += `
-      <div style="background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:10px;animation:slideInLeft 0.3s ease both">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <span style="font-size:18px">${SUBJ_ICONS[sub]||'📚'}</span>
-          <span style="font-weight:700;font-size:13px">${sub}</span>
-          <span style="font-size:10px;color:var(--muted);margin-left:auto">${displayFiles.length} files</span>
-        </div>
-        <div class="subject-upload-row">
-          <span class="subj-label">📁</span>
-          <div class="subj-file-list">
-            ${displayFiles.length===0?'<span style="color:var(--muted)">'+(search?'No matching files':'No files')+'</span>':
-            displayFiles.map(f => `
-              <span class="file-tag">
-                ${f.name.length > 18 ? f.name.slice(0,16)+'…' : f.name}
-                <span class="view-link" onclick="viewSubjectFile('${sub}','${f.id}')">👁</span>
-                <span class="dl-link" onclick="downloadSubjectFile('${sub}','${f.id}')">⬇</span>
-                <span class="del-link" onclick="deleteSubjectFile('${sub}','${f.id}')">×</span>
-              </span>
-            `).join('')}
+    
+    <div style="margin-bottom: 20px;">
+      <div class="sec-title" style="margin-bottom: 12px;">📊 आपका Progress</div>
+      <div class="g2">
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #e0e7ff; color: #6c5ce7;">📚</div>
+          <div>
+            <div class="stat-num">12</div>
+            <div class="stat-lbl">Notes</div>
           </div>
-          <button class="subj-upload-btn" onclick="document.getElementById('subj-input-${sub}').click()">📤</button>
-          <input type="file" id="subj-input-${sub}" style="display:none" accept=".pdf,.doc,.docx,.txt,.ppt,.pptx,.xls,.xlsx,.png,.jpg,.jpeg" multiple onchange="handleSubjectUpload(event,'${sub}')">
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background: #d1fae5; color: #10b981;">⚡</div>
+          <div>
+            <div class="stat-num">8</div>
+            <div class="stat-lbl">Completed</div>
+          </div>
         </div>
       </div>
-    `;
-  }
-  container.innerHTML = html;
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <div class="sec-title" style="margin-bottom: 12px;">🎯 Quick Actions</div>
+      <div class="g2">
+        <button class="card-sm" onclick="goPage('chat')">
+          <div style="font-size: 24px; margin-bottom: 6px;">🤖</div>
+          <div style="font-size: 12px; font-weight: 600;">AI Chat</div>
+        </button>
+        <button class="card-sm" onclick="goPage('examgpt')">
+          <div style="font-size: 24px; margin-bottom: 6px;">✨</div>
+          <div style="font-size: 12px; font-weight: 600;">ExamGPT</div>
+        </button>
+      </div>
+    </div>
+  `;
 }
 
-window.handleSubjectUpload = async (e, subject) => {
-  const files = Array.from(e.target.files);
-  if(!files.length) return;
-  const existing = await getSubjectFiles(subject);
-  let added = 0;
-  for(const file of files) {
-    if(file.size > 50 * 1048576) { showToast('⚠️ '+file.name+' too large (max 50MB)'); continue; }
-    const data = await readFile(file);
-    existing.push({ id: uid(), name: file.name, size: file.size, data, ts: Date.now() });
-    added++;
-  }
-  await setSubjectFiles(subject, existing);
-  e.target.value = '';
-  renderSubjectUploads();
-  showToast('✅ '+added+' file(s) uploaded to '+subject);
-};
-
-window.viewSubjectFile = async (subject, id) => {
-  const files = await getSubjectFiles(subject);
-  const file = files.find(f => f.id === id);
-  if(!file) { showToast('⚠️ File not found'); return; }
-  openPDFViewer(file, subject);
-};
-
-window.downloadSubjectFile = async (subject, id) => {
-  const files = await getSubjectFiles(subject);
-  const file = files.find(f => f.id === id);
-  if(!file) { showToast('⚠️ File not found'); return; }
-  const a = document.createElement('a');
-  a.href = file.data;
-  a.download = file.name;
-  a.click();
-  showToast('📥 Downloading '+file.name);
-};
-
-window.deleteSubjectFile = async (subject, id) => {
-  const files = await getSubjectFiles(subject);
-  await setSubjectFiles(subject, files.filter(f => f.id !== id));
-  renderSubjectUploads();
-  showToast('🗑 File deleted');
-};
-
-// ─── PDF VIEWER ───
-function openPDFViewer(file, subject) {
-  const viewer = document.getElementById('pdf-viewer');
-  const nameEl = document.getElementById('pdf-viewer-name');
-  const metaEl = document.getElementById('pdf-viewer-meta');
-  const bodyEl = document.getElementById('pdf-viewer-body');
-  const downloadBtn = document.getElementById('pdf-download-btn');
+// ===== NOTES PAGE =====
+function renderNotes(container) {
+  const notes = getData('notes', []);
   
-  nameEl.textContent = file.name;
-  metaEl.textContent = '📁 '+subject+' • ' + fmtSize(file.size||0) + ' • ' + fmtD(file.ts);
-  
-  // Store for download
-  S.pdfViewerData = file;
-  
-  // Check if it's a PDF
-  const ext = file.name.split('.').pop().toLowerCase();
-  const isPDF = ext === 'pdf';
-  const isImage = ['jpg','jpeg','png','gif','svg','webp'].includes(ext);
-  const isText = ['txt','csv','md'].includes(ext);
-  
-  if(isPDF) {
-    bodyEl.innerHTML = `<iframe src="${file.data}" frameborder="0"></iframe>`;
-  } else if(isImage) {
-    bodyEl.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;min-height:300px"><img src="${file.data}" style="max-width:100%;max-height:80vh;border-radius:4px;object-fit:contain"></div>`;
-  } else if(isText) {
-    // Try to display as text
-    try {
-      const text = atob(file.data.split(',')[1] || '');
-      bodyEl.innerHTML = `<pre style="white-space:pre-wrap;word-break:break-word;font-size:12px;background:#f5f5f5;padding:12px;border-radius:4px;max-height:70vh;overflow:auto">${escH(text.slice(0,5000))}${text.length>5000?'\n\n... (truncated)':''}</pre>`;
-    } catch(e) {
-      bodyEl.innerHTML = `<div class="file-preview"><div class="big-icon">📄</div><div>Preview not available for this file type</div><div style="font-size:11px;color:var(--muted)">${file.name}</div></div>`;
-    }
+  container.innerHTML = `
+    <div style="margin-bottom: 16px;">
+      <input type="text" id="note-input" placeholder="नया Note लिखें..." class="finput" style="padding: 12px;">
+      <button class="btn btn-p btn-full" style="margin-top: 8px;" onclick="addNote()">➕ Add Note</button>
+    </div>
+    <div id="notes-list"></div>
+  `;
+
+  const notesList = document.getElementById('notes-list');
+  if (notes.length === 0) {
+    notesList.innerHTML = `<div class="empty"><div class="empty-icon">📝</div><div class="empty-txt">कोई Notes नहीं</div></div>`;
   } else {
-    // Try to display using embed
-    bodyEl.innerHTML = `<embed src="${file.data}" width="100%" height="100%" style="min-height:400px;border:none;border-radius:4px" type="application/pdf">`;
+    notesList.innerHTML = notes.map((note, i) => `
+      <div class="note-card">
+        <div class="note-title">${note.title}</div>
+        <div class="note-body">${note.body}</div>
+        <div class="note-meta">
+          <span>${new Date(note.date).toLocaleDateString('hi-IN')}</span>
+          <button class="btn btn-d btn-xs" onclick="deleteNote(${i})">Delete</button>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+function addNote() {
+  const input = document.getElementById('note-input');
+  if (!input.value.trim()) {
+    showToast('Note खाली है!');
+    return;
   }
   
-  viewer.style.display = 'flex';
-  // Store file for download
-  window._viewedFile = file;
+  const notes = getData('notes', []);
+  notes.push({
+    title: input.value,
+    body: input.value,
+    date: new Date()
+  });
+  saveData('notes', notes);
+  showToast('Note जोड़ा गया!');
+  input.value = '';
+  renderNotes(document.getElementById('page-body'));
 }
 
-window.closePDFViewer = function(e) {
-  if(e && e.target !== e.currentTarget && !e.target.closest('.pdf-viewer-content')) return;
-  const viewer = document.getElementById('pdf-viewer');
-  viewer.style.display = 'none';
-  S.pdfViewerData = null;
-  window._viewedFile = null;
-};
-
-window.downloadViewedFile = function() {
-  const file = window._viewedFile || S.pdfViewerData;
-  if(!file) { showToast('⚠️ No file to download'); return; }
-  const a = document.createElement('a');
-  a.href = file.data;
-  a.download = file.name;
-  a.click();
-  showToast('📥 Downloading '+file.name);
-};
-
-// ─── FEATURE MODAL ───
-function openFeature(type) {
-  const overlay = document.getElementById('feature-modal-overlay');
-  overlay.style.display = 'flex';
-  const title = document.getElementById('feature-modal-title');
-  const body = document.getElementById('feature-modal-body');
-
-  switch(type) {
-    case 'ai':
-      title.textContent = '🤖 AI Doubt Solver (ChatGPT)';
-      body.innerHTML = renderAIChat();
-      setTimeout(() => { const inp=document.getElementById('ai-input'); if(inp) inp.focus(); }, 100);
-      break;
-    case 'noteslib':
-      title.textContent = '📝 Notes Library — Upload & Download';
-      body.innerHTML = renderFeatureWithFiles('noteslib', 'Notes Library', '📄', 'Upload PDF notes for any subject');
-      break;
-    case 'pyq':
-      title.textContent = '📄 PYQ Papers — Upload & Download';
-      body.innerHTML = renderFeatureWithFiles('pyq', 'PYQ Papers', '📄', 'Upload previous year question papers (PDF)');
-      break;
-    case 'planner':
-      title.textContent = '🎯 Study Planner — Create & Upload';
-      body.innerHTML = renderPlannerFeature();
-      break;
-    case 'mocktest':
-      title.textContent = '✅ Mock Tests — Upload & Download';
-      body.innerHTML = renderFeatureWithFiles('mocktest', 'Mock Tests', '📝', 'Upload test papers, answer keys, or practice sheets');
-      break;
-    case 'videos':
-      title.textContent = '🎬 Video Lectures — Upload Links & Files';
-      body.innerHTML = renderVideoFeature();
-      break;
-    case 'formula':
-      title.textContent = '🔢 Formula Sheet — Upload & Download';
-      body.innerHTML = renderFeatureWithFiles('formula', 'Formula Sheet', '📐', 'Upload formula sheets, cheat sheets (PDF)');
-      break;
-    case 'currentaffairs':
-      title.textContent = '🌍 Current Affairs — Auto News + Upload + Search';
-      body.innerHTML = renderCurrentAffairsFeature();
-      break;
-    default: title.textContent = 'Feature'; body.innerHTML = '<p>Coming soon...</p>';
-  }
-  setTimeout(() => {
-    bindFeatureUploads();
-    // If current affairs, render news feed
-    if(type === 'currentaffairs') {
-      renderNewsFeed();
-      // Bind search
-      const searchInput = document.getElementById('news-search-input');
-      if(searchInput) {
-        searchInput.addEventListener('input', function() {
-          S.subjectSearch = this.value;
-          renderNewsFeed();
-        });
-      }
-    }
-  }, 50);
-}
-function closeFeatureModal(e) {
-  if(e && e.target !== e.currentTarget) return;
-  document.getElementById('feature-modal-overlay').style.display = 'none';
+function deleteNote(index) {
+  const notes = getData('notes', []);
+  notes.splice(index, 1);
+  saveData('notes', notes);
+  showToast('Note हटाया गया!');
+  renderNotes(document.getElementById('page-body'));
 }
 
-// ─── CURRENT AFFAIRS FEATURE ───
-function renderCurrentAffairsFeature() {
-  return `
-    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Auto-updating news every 1 minute • Daily update at 1 AM • Upload your own PDFs</div>
-    <div style="background:var(--card2);border-radius:8px;padding:12px;margin-bottom:12px">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px">
-        <div class="news-ticker">📰 Live News Feed</div>
-        <span style="font-size:10px;color:var(--muted)">${S.newsItems.length} news</span>
-      </div>
-      <div class="news-search-row">
-        <input id="news-search-input" placeholder="🔍 Search news..." value="${S.subjectSearch||''}" oninput="S.subjectSearch=this.value;renderNewsFeed()">
-        <button class="btn btn-xs btn-g" onclick="document.getElementById('news-search-input').value='';S.subjectSearch='';renderNewsFeed()">✕</button>
-      </div>
-      <div class="news-feed" id="news-feed-container">
-        <!-- rendered by JS -->
-      </div>
+// ===== GOALS PAGE =====
+function renderGoals(container) {
+  const goals = getData('goals', []);
+  
+  container.innerHTML = `
+    <div style="margin-bottom: 16px;">
+      <input type="text" id="goal-input" placeholder="अपना Goal लिखें..." class="finput" style="padding: 12px;">
+      <button class="btn btn-p btn-full" style="margin-top: 8px;" onclick="addGoal()">🎯 Add Goal</button>
     </div>
-    ${renderFeatureWithFiles('currentaffairs', 'Current Affairs', '📰', 'Upload daily news PDFs or GK compilations')}
+    <div id="goals-list"></div>
   `;
-}
 
-// ─── STUDY PLANNER FEATURE ───
-function renderPlannerFeature() {
-  const tasks = S.plannerTasks || [];
-  return `
-    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Apna study plan banayein — tasks add karein aur progress track karein</div>
-    <div class="planner-task-input">
-      <input class="finput" id="planner-task-input" placeholder="Task name..." style="flex:1">
-      <select class="finput" id="planner-status-select" style="flex:0 0 110px;padding:10px 8px;font-size:12px">
-        <option value="pending">⏳ Pending</option>
-        <option value="progress">🔄 In Progress</option>
-        <option value="done">✅ Done</option>
-      </select>
-      <button class="btn btn-p btn-sm" onclick="addPlannerTask()">Add</button>
-    </div>
-    <div style="max-height:200px;overflow-y:auto;margin-bottom:12px">
-      ${tasks.length===0?'<div style="font-size:12px;color:var(--muted);padding:10px 0">No tasks yet. Add your first task!</div>':
-      tasks.map((t, i) => `
-        <div class="planner-item" style="animation-delay:${i*0.04}s">
-          <div class="pl-name">${escH(t.name)}</div>
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-            <span class="pl-status ${t.status}">${t.status==='done'?'✅ Done':t.status==='progress'?'🔄 In Progress':'⏳ Pending'}</span>
-            <button class="btn btn-xs btn-g" onclick="togglePlannerStatus('${t.id}')">↻</button>
-            <button class="btn btn-xs btn-d" onclick="deletePlannerTask('${t.id}')">✕</button>
-          </div>
+  const goalsList = document.getElementById('goals-list');
+  if (goals.length === 0) {
+    goalsList.innerHTML = `<div class="empty"><div class="empty-icon">🎯</div><div class="empty-txt">कोई Goals नहीं</div></div>`;
+  } else {
+    goalsList.innerHTML = goals.map((goal, i) => `
+      <div class="goal-card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div style="font-weight: 600; flex: 1;">${goal.name}</div>
+          <button class="btn btn-green btn-xs" onclick="toggleGoal(${i})">${goal.completed ? '✓' : 'Mark'}</button>
+          <button class="btn btn-d btn-xs" onclick="deleteGoal(${i})" style="margin-left: 4px;">✕</button>
         </div>
-      `).join('')}
-    </div>
-    <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:6px">
-      ${renderFeatureWithFiles('planner_files', 'Study Planner Files', '📋', 'Upload study plans, schedules, or resources')}
-    </div>
-  `;
-}
-
-// ─── PLANNER ACTIONS ───
-window.addPlannerTask = async () => {
-  const input = document.getElementById('planner-task-input');
-  const sel = document.getElementById('planner-status-select');
-  if(!input || !sel) return;
-  const name = input.value.trim();
-  if(!name) { showToast('⚠️ Enter a task name'); return; }
-  const status = sel.value;
-  const tasks = await dbGet('planner_tasks') || [];
-  tasks.push({ id: uid(), name, status, ts: Date.now() });
-  await dbSet('planner_tasks', tasks);
-  S.plannerTasks = tasks;
-  input.value = '';
-  const body = document.getElementById('feature-modal-body');
-  if(body) {
-    const title = document.getElementById('feature-modal-title');
-    if(title && title.textContent.includes('Study Planner')) {
-      body.innerHTML = renderPlannerFeature();
-      bindFeatureUploads();
-    }
-  }
-  showToast('✅ Task added!');
-};
-window.togglePlannerStatus = async (id) => {
-  const tasks = await dbGet('planner_tasks') || [];
-  const task = tasks.find(t => t.id === id);
-  if(!task) return;
-  const map = { 'pending':'progress', 'progress':'done', 'done':'pending' };
-  task.status = map[task.status] || 'pending';
-  await dbSet('planner_tasks', tasks);
-  S.plannerTasks = tasks;
-  const body = document.getElementById('feature-modal-body');
-  if(body) {
-    const title = document.getElementById('feature-modal-title');
-    if(title && title.textContent.includes('Study Planner')) {
-      body.innerHTML = renderPlannerFeature();
-      bindFeatureUploads();
-    }
-  }
-};
-window.deletePlannerTask = async (id) => {
-  const tasks = await dbGet('planner_tasks') || [];
-  await dbSet('planner_tasks', tasks.filter(t => t.id !== id));
-  S.plannerTasks = tasks.filter(t => t.id !== id);
-  const body = document.getElementById('feature-modal-body');
-  if(body) {
-    const title = document.getElementById('feature-modal-title');
-    if(title && title.textContent.includes('Study Planner')) {
-      body.innerHTML = renderPlannerFeature();
-      bindFeatureUploads();
-    }
-  }
-  showToast('🗑 Task deleted');
-};
-
-// ─── GENERIC FEATURE FILES ───
-function renderFeatureWithFiles(storeKey, label, icon, desc) {
-  return `
-    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">${desc}</div>
-    <div class="feature-file-area">
-      <div class="file-grid" id="file-grid-${storeKey}"></div>
-      <button class="feature-upload-btn" onclick="document.getElementById('file-input-${storeKey}').click()">
-        <span class="icon">📤</span> Upload ${label} File
-      </button>
-      <input type="file" id="file-input-${storeKey}" style="display:none" accept=".pdf,.doc,.docx,.txt,.xls,.xlsx,.ppt,.pptx,.zip,.rar,.png,.jpg,.jpeg" multiple onchange="handleFeatureFileUpload(event, '${storeKey}')">
-    </div>
-  `;
-}
-
-function renderVideoFeature() {
-  return `
-    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Upload video files (MP4, MKV) or share YouTube links</div>
-    <div class="feature-file-area">
-      <div class="file-grid" id="file-grid-videos"></div>
-      <div class="video-link-row" style="display:flex;gap:6px;margin-bottom:8px">
-        <input class="finput" id="video-link-input" placeholder="https://youtube.com/watch?v=..." style="flex:1">
-        <button class="btn btn-p btn-sm" onclick="addVideoLink()">Add Link</button>
+        <div class="prog-bar" style="margin-top: 8px;">
+          <div class="prog-fill" style="width: ${goal.completed ? 100 : 30}%"></div>
+        </div>
       </div>
-      <button class="feature-upload-btn" onclick="document.getElementById('file-input-videos').click()">
-        <span class="icon">📤</span> Upload Video File
-      </button>
-      <input type="file" id="file-input-videos" style="display:none" accept=".mp4,.mkv,.avi,.mov,.webm" multiple onchange="handleFeatureFileUpload(event, 'videos')">
-    </div>
-  `;
-}
-
-async function getFeatureFiles(key) { return await dbGet('eg_files_'+key) || []; }
-async function setFeatureFiles(key, files) { await dbSet('eg_files_'+key, files); }
-
-async function renderFeatureFiles(key) {
-  const container = document.getElementById('file-grid-'+key);
-  if(!container) return;
-  const files = await getFeatureFiles(key);
-  if(files.length===0) { container.innerHTML = '<div style="font-size:11px;color:var(--muted);padding:6px 0">No files uploaded yet</div>'; return; }
-  const icons = { '.pdf':'📄','.doc':'📝','.docx':'📝','.txt':'📃','.xls':'📊','.xlsx':'📊','.ppt':'📑','.pptx':'📑','.zip':'🗜️','.rar':'🗜️','.mp4':'🎬','.mkv':'🎬','.avi':'🎬','.mov':'🎬','.webm':'🎬','.png':'🖼️','.jpg':'🖼️','.jpeg':'🖼️' };
-  container.innerHTML = files.map((f, idx) => {
-    const ext = '.' + (f.name.split('.').pop()||'').toLowerCase();
-    const icon = icons[ext] || '📁';
-    const isLink = f.isLink || false;
-    return `<div class="feature-file-item" style="animation-delay:${idx*0.04}s">
-      <div class="fi-icon">${isLink ? '🔗' : icon}</div>
-      <div class="fi-info"><div class="fi-name">${escH(f.name)}</div><div class="fi-meta">${isLink ? 'Link' : fmtSize(f.size||0)} • ${fmtD(f.ts)}</div></div>
-      <div class="fi-actions">
-        ${isLink ? `<button class="btn btn-green btn-xs" onclick="window.open('${f.url}','_blank')">Open</button>` : 
-          `<button class="btn btn-xs" style="background:var(--accent);color:white;border:none" onclick="viewFeatureFile('${key}','${f.id}')">👁</button>
-           <button class="btn btn-green btn-xs" onclick="downloadFeatureFile('${key}','${f.id}')">⬇</button>`}
-        <button class="btn btn-d btn-xs" onclick="deleteFeatureFile('${key}','${f.id}')">🗑</button>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-window.viewFeatureFile = async (key, id) => {
-  const files = await getFeatureFiles(key);
-  const file = files.find(f => f.id === id);
-  if(!file || file.isLink) { showToast('⚠️ Cannot preview this file'); return; }
-  openPDFViewer(file, key);
-};
-
-window.handleFeatureFileUpload = async (e, key) => {
-  const files = Array.from(e.target.files);
-  if(!files.length) return;
-  const existing = await getFeatureFiles(key);
-  let added=0;
-  for(const file of files) {
-    if(file.size > 100*1048576) { showToast('⚠️ '+file.name+' too large (max 100MB)'); continue; }
-    const data = await readFile(file);
-    existing.push({ id: uid(), name: file.name, size: file.size, data, ts: Date.now(), isLink: false });
-    added++;
+    `).join('');
   }
-  await setFeatureFiles(key, existing);
-  e.target.value = '';
-  await renderFeatureFiles(key);
-  showToast('✅ '+added+' file(s) uploaded to '+key);
-};
-window.addVideoLink = async () => {
-  const input = document.getElementById('video-link-input');
-  if(!input) return;
-  const url = input.value.trim();
-  if(!url) { showToast('⚠️ Please enter a URL'); return; }
-  if(!url.startsWith('http')) { showToast('⚠️ Enter a valid URL starting with http'); return; }
-  const key='videos';
-  const existing = await getFeatureFiles(key);
-  const name = url.includes('youtube') ? 'YouTube Video' : url.split('/').pop() || 'Video Link';
-  existing.push({ id: uid(), name, url, ts: Date.now(), isLink: true });
-  await setFeatureFiles(key, existing);
-  input.value = '';
-  await renderFeatureFiles(key);
-  showToast('✅ Video link added!');
-};
-window.downloadFeatureFile = async (key, id) => {
-  const files = await getFeatureFiles(key);
-  const file = files.find(f=>f.id===id);
-  if(!file || file.isLink) return;
-  const a = document.createElement('a');
-  a.href = file.data;
-  a.download = file.name;
-  a.click();
-  showToast('📥 Downloading '+file.name);
-};
-window.deleteFeatureFile = async (key, id) => {
-  const files = await getFeatureFiles(key);
-  await setFeatureFiles(key, files.filter(f=>f.id!==id));
-  await renderFeatureFiles(key);
-  showToast('🗑 File deleted');
-};
-function bindFeatureUploads() {
-  ['noteslib','pyq','planner_files','mocktest','videos','formula','currentaffairs'].forEach(key => renderFeatureFiles(key));
-  renderNewsFeed();
 }
 
-// ─── AI CHAT ───
-function renderAIChat() {
-  const remaining = getDailyLimitRemaining();
-  const msgs = S.aiMessages || [];
-  return `
-    <div style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-      <div style="font-size:12px;color:var(--muted)">Enter your OpenAI API key (sk-...) to enable ChatGPT.</div>
-      <span class="limit-badge">📊 ${remaining} / ${DAILY_LIMIT} left today</span>
-    </div>
-    <div style="display:flex;gap:6px;margin-bottom:10px">
-      <input class="finput" id="openai-key-input" placeholder="sk-..." value="${S.openaiKey||''}" style="flex:1">
-      <button class="btn btn-sm btn-p" onclick="setOpenAIKey()">Set Key</button>
-    </div>
+function addGoal() {
+  const input = document.getElementById('goal-input');
+  if (!input.value.trim()) {
+    showToast('Goal खाली है!');
+    return;
+  }
+  
+  const goals = getData('goals', []);
+  goals.push({
+    name: input.value,
+    completed: false
+  });
+  saveData('goals', goals);
+  showToast('Goal जोड़ा गया!');
+  input.value = '';
+  renderGoals(document.getElementById('page-body'));
+}
+
+function toggleGoal(index) {
+  const goals = getData('goals', []);
+  goals[index].completed = !goals[index].completed;
+  saveData('goals', goals);
+  renderGoals(document.getElementById('page-body'));
+}
+
+function deleteGoal(index) {
+  const goals = getData('goals', []);
+  goals.splice(index, 1);
+  saveData('goals', goals);
+  showToast('Goal हटाया गया!');
+  renderGoals(document.getElementById('page-body'));
+}
+
+// ===== CHAT PAGE (AI BOT) =====
+function renderChat(container) {
+  container.innerHTML = `
     <div class="ai-chat-container">
-      <div class="ai-chat-msgs" id="ai-chat-msgs">
-        ${msgs.map(m => `<div class="ai-bubble ${m.role==='user'?'user':'ai'}">${escH(m.content)}</div>`).join('')}
-        ${msgs.length===0?'<div style="color:var(--muted);font-size:13px;text-align:center;padding:20px 0">Apna sawaal pucho 👇</div>':''}
-      </div>
+      <div class="ai-chat-msgs" id="chat-messages"></div>
       <div class="ai-input-row">
-        <input id="ai-input" placeholder="Type your question..." onkeydown="if(event.key==='Enter') sendAIMessage()">
-        <button class="btn btn-p btn-sm" onclick="sendAIMessage()">Send</button>
+        <input type="text" id="ai-input" placeholder="अपना सवाल पूछें..." onkeypress="handleChatEnter(event)">
+        <button class="btn btn-p btn-sm" onclick="sendMessage()" style="padding: 10px 16px;">Send</button>
       </div>
     </div>
   `;
+  
+  renderChatMessages();
 }
-window.setOpenAIKey = () => {
-  const key = document.getElementById('openai-key-input').value.trim();
-  if(key.startsWith('sk-')) { S.openaiKey = key; showToast('✅ API Key saved!'); }
-  else showToast('⚠️ Invalid key (should start with sk-)');
-};
-window.sendAIMessage = async () => {
-  const input = document.getElementById('ai-input');
-  if(!input) return;
-  const text = input.value.trim();
-  if(!text) return;
-  const remaining = getDailyLimitRemaining();
-  if(remaining <= 0) { showToast('⚠️ Daily limit of '+DAILY_LIMIT+' messages reached.'); return; }
-  input.value = '';
-  if(!S.aiMessages) S.aiMessages = [];
-  S.aiMessages.push({ role: 'user', content: text });
-  const msgsContainer = document.getElementById('ai-chat-msgs');
-  if(msgsContainer) {
-    msgsContainer.innerHTML += `<div class="ai-bubble user">${escH(text)}</div>`;
-    msgsContainer.scrollTop = msgsContainer.scrollHeight;
-    const rem = getDailyLimitRemaining()-1;
-    const badge = document.querySelector('.limit-badge');
-    if(badge) badge.textContent = '📊 '+rem+' / '+DAILY_LIMIT+' left today';
-  }
-  const loadingDiv = document.createElement('div');
-  loadingDiv.className = 'ai-bubble ai';
-  loadingDiv.innerHTML = '<span class="ai-loading"></span> Thinking...';
-  if(msgsContainer) { msgsContainer.appendChild(loadingDiv); msgsContainer.scrollTop = msgsContainer.scrollHeight; }
-  let apiKey = S.openaiKey;
-  if(!apiKey) {
-    const keyInput = document.getElementById('openai-key-input');
-    if(keyInput) apiKey = keyInput.value.trim();
-    if(!apiKey || !apiKey.startsWith('sk-')) { showToast('⚠️ Enter a valid OpenAI API key'); loadingDiv.remove(); return; }
-    S.openaiKey = apiKey;
-  }
-  try {
-    const response = await fetch('https://api.openai.com/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type':'application/json', 'Authorization':'Bearer '+apiKey },
-      body: JSON.stringify({ model:'gpt-3.5-turbo', messages:[{ role:'user', content:text }], max_tokens:500, temperature:0.7 })
-    });
-    if(!response.ok) { const err=await response.json(); throw new Error(err.error?.message||'API error'); }
-    const data = await response.json();
-    const reply = data.choices[0].message.content;
-    incrementDailyUsage();
-    loadingDiv.remove();
-    S.aiMessages.push({ role: 'assistant', content: reply });
-    if(msgsContainer) {
-      msgsContainer.innerHTML += `<div class="ai-bubble ai">${escH(reply)}</div>`;
-      msgsContainer.scrollTop = msgsContainer.scrollHeight;
-    }
-    const rem = getDailyLimitRemaining();
-    const badge = document.querySelector('.limit-badge');
-    if(badge) badge.textContent = '📊 '+rem+' / '+DAILY_LIMIT+' left today';
-  } catch(e) {
-    loadingDiv.remove();
-    showToast('❌ Error: '+e.message);
-    S.aiMessages.push({ role: 'assistant', content: '⚠️ Error: '+e.message });
-    if(msgsContainer) {
-      msgsContainer.innerHTML += `<div class="ai-bubble ai">⚠️ Error: ${escH(e.message)}</div>`;
-      msgsContainer.scrollTop = msgsContainer.scrollHeight;
-    }
-  }
-};
 
-// ─── APK MODS ───
-async function renderApkList() {
-  const list = document.getElementById('apk-list');
-  if(!list) return;
-  const apks = await dbGet('apks') || [];
-  if(apks.length===0) { list.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:8px 0">No APKs uploaded yet</div>'; return; }
-  list.innerHTML = apks.map((a, idx) => `
-    <div class="apk-item" style="animation-delay:${idx*0.05}s">
-      <div class="apk-icon">📦</div>
-      <div class="apk-info"><div class="apk-name">${escH(a.name)}</div><div class="apk-meta">${a.isLink?'🔗 Link':'📁 File'} • ${a.uploader||'SK Team'} • ${fmtD(a.ts)}</div></div>
-      <div class="apk-actions">${a.isLink?`<button class="btn btn-green btn-xs" onclick="window.open('${a.url}','_blank')">Open</button>`:`<button class="btn btn-green btn-xs" onclick="downloadApk('${a.id}')">⬇</button>`}<button class="btn btn-d btn-xs" onclick="deleteApk('${a.id}')">🗑</button></div>
+function renderChatMessages() {
+  const messagesContainer = document.getElementById('chat-messages');
+  if (!messagesContainer) return;
+  
+  messagesContainer.innerHTML = chatMessages.map(msg => `
+    <div class="ai-bubble ${msg.type}">
+      ${msg.text}
     </div>
   `).join('');
+  
+  messagesContainer.scrollTop = messagesContainer.scrollHeight;
 }
-window.handleApkUpload = async (e) => {
-  const file = e.target.files[0];
-  if(!file) return;
-  if(!file.name.endsWith('.apk')) { showToast('⚠️ Only .apk files allowed'); return; }
-  if(file.size > 200*1048576) { showToast('⚠️ File too large (max 200MB)'); return; }
-  const data = await readFile(file);
-  const apks = await dbGet('apks') || [];
-  apks.push({ id: uid(), name: file.name, data, size: file.size, ts: Date.now(), uploader: 'SK Team', isLink: false });
-  await dbSet('apks', apks);
-  e.target.value = '';
-  showToast('✅ APK uploaded!');
-  renderApkList();
-};
-window.addApkLink = async () => {
-  const input = document.getElementById('apk-link-input');
-  const url = input.value.trim();
-  if(!url) { showToast('⚠️ Enter a URL'); return; }
-  if(!url.startsWith('http')) { showToast('⚠️ Valid URL starting with http'); return; }
-  const apks = await dbGet('apks') || [];
-  apks.push({ id: uid(), name: url.split('/').pop()||'APK Link', url, ts: Date.now(), uploader: 'SK Team', isLink: true });
-  await dbSet('apks', apks);
+
+function handleChatEnter(e) {
+  if (e.key === 'Enter') sendMessage();
+}
+
+async function sendMessage() {
+  const input = document.getElementById('ai-input');
+  if (!input.value.trim()) return;
+  
+  const userMessage = input.value;
   input.value = '';
-  showToast('✅ APK link added!');
-  renderApkList();
-};
-window.downloadApk = (id) => {
-  const apks = S.apks || [];
-  const apk = apks.find(a=>a.id===id);
-  if(!apk || apk.isLink) return;
-  const a = document.createElement('a');
-  a.href = apk.data;
-  a.download = apk.name;
-  a.click();
-  showToast('📥 Downloading '+apk.name);
-};
-window.deleteApk = async (id) => {
-  const apks = await dbGet('apks') || [];
-  await dbSet('apks', apks.filter(a=>a.id!==id));
-  S.apks = apks.filter(a=>a.id!==id);
-  showToast('🗑 APK deleted');
-  renderApkList();
-};
-
-// ─── SAVE ACTIONS ───
-window.saveNote = async () => {
-  const id = document.getElementById('n-id').value || uid();
-  const title = document.getElementById('n-title').value.trim();
-  if(!title) return showToast('Title fill karo');
-  const note = { id, title, body: document.getElementById('n-body').value, tag: document.getElementById('n-tag').value, ts: Date.now(), author: 'SK Team', authorId: 'sk-team' };
-  await dbSet('note:'+id, note);
-  const ids = await dbGet('ids:notes')||[];
-  if(!ids.includes(id)) await dbSet('ids:notes', [...ids, id]);
-  S.modal = null;
-  await loadPageData('notes');
-  render();
-  showToast('✅ Note saved!');
-};
-window.saveVideo = async () => {
-  const title = document.getElementById('v-title').value.trim();
-  let url = document.getElementById('v-url').value.trim();
-  if(!title || !url) return showToast('Fill all');
-  if(!url.startsWith('http')) url = 'https://'+url;
-  const id = uid();
-  await dbSet('video:'+id, { id, title, url, cat: document.getElementById('v-cat').value, ts: Date.now(), author: 'SK Team', authorId: 'sk-team' });
-  const ids = await dbGet('ids:videos')||[];
-  await dbSet('ids:videos', [...ids, id]);
-  S.modal = null;
-  await loadPageData('videos');
-  render();
-  showToast('✅ Video added!');
-};
-window.saveGoal = async () => {
-  const id = document.getElementById('g-id').value || uid();
-  const title = document.getElementById('g-title').value.trim();
-  if(!title) return showToast('Title fill karo');
-  const goal = { id, title, target: +document.getElementById('g-target').value||100, current: +document.getElementById('g-current').value||0, unit: document.getElementById('g-unit').value||'%', cat: document.getElementById('g-cat').value||'Study', ts: Date.now(), author: 'SK Team', authorId: 'sk-team' };
-  await dbSet('goal:'+id, goal);
-  const ids = await dbGet('ids:goals')||[];
-  if(!ids.includes(id)) await dbSet('ids:goals', [...ids, id]);
-  S.modal = null;
-  await loadPageData('goals');
-  render();
-  showToast('✅ Goal saved!');
-};
-window.saveLink = async () => {
-  const title = document.getElementById('l-title').value.trim();
-  let url = document.getElementById('l-url').value.trim();
-  if(!title || !url) return showToast('Fill all');
-  if(!url.startsWith('http')) url = 'https://'+url;
-  const id = uid();
-  await dbSet('link:'+id, { id, title, url, cat: document.getElementById('l-cat').value||'Study', ts: Date.now(), author: 'SK Team', authorId: 'sk-team' });
-  const ids = await dbGet('ids:links')||[];
-  await dbSet('ids:links', [...ids, id]);
-  S.modal = null;
-  await loadPageData('links');
-  render();
-  showToast('✅ Link saved!');
-};
-window.delNote = async (id) => {
-  await dbDel('note:'+id);
-  const ids = await dbGet('ids:notes')||[];
-  await dbSet('ids:notes', ids.filter(i=>i!==id));
-  await loadPageData('notes');
-  render();
-  showToast('🗑 Note deleted');
-};
-window.delPhoto = async (id) => {
-  await dbDel('photo:'+id);
-  const ids = await dbGet('ids:photos')||[];
-  await dbSet('ids:photos', ids.filter(i=>i!==id));
-  await loadPageData('photos');
-  render();
-  showToast('🗑 Photo deleted');
-};
-window.delVideo = async (id) => {
-  await dbDel('video:'+id);
-  const ids = await dbGet('ids:videos')||[];
-  await dbSet('ids:videos', ids.filter(i=>i!==id));
-  await loadPageData('videos');
-  render();
-  showToast('🗑 Video deleted');
-};
-window.delGoal = async (id) => {
-  await dbDel('goal:'+id);
-  const ids = await dbGet('ids:goals')||[];
-  await dbSet('ids:goals', ids.filter(i=>i!==id));
-  await loadPageData('goals');
-  render();
-  showToast('🗑 Goal deleted');
-};
-window.delLink = async (id) => {
-  await dbDel('link:'+id);
-  const ids = await dbGet('ids:links')||[];
-  await dbSet('ids:links', ids.filter(i=>i!==id));
-  await loadPageData('links');
-  render();
-  showToast('🗑 Link deleted');
-};
-window.delDoc = async (id) => {
-  await dbDel('doc:'+id);
-  const ids = await dbGet('ids:docs')||[];
-  await dbSet('ids:docs', ids.filter(i=>i!==id));
-  await loadPageData('docs');
-  render();
-  showToast('🗑 Doc deleted');
-};
-window.updateGoalProg = async (id, val, max) => {
-  const g = S.goals.find(x=>x.id===id);
-  if(!g) return;
-  g.current = Math.max(0, Math.min(+val, +max));
-  await dbSet('goal:'+id, g);
-  await loadPageData('goals');
-  render();
-};
-window.triggerPhotoUpload = () => document.getElementById('photo-input')?.click();
-window.handlePhotoUpload = async (e) => {
-  const files = Array.from(e.target.files);
-  for(const file of files) {
-    if(file.size > 20*1048576) { showToast(file.name+' too large'); continue; }
-    const data = await readFile(file);
-    const id = uid();
-    await dbSet('photo:'+id, { id, name: file.name, data, size: file.size, ts: Date.now(), uploader: 'SK Team', uploaderId: 'sk-team' });
-    const ids = await dbGet('ids:photos')||[];
-    await dbSet('ids:photos', [...ids, id]);
+  
+  // Add user message
+  chatMessages.push({
+    type: 'user',
+    text: userMessage
+  });
+  renderChatMessages();
+  
+  // Check free limit
+  if (aiPromptCount >= MAX_FREE_PROMPTS) {
+    chatMessages.push({
+      type: 'ai',
+      text: '❌ आपके Free Prompts खत्म हो गए! Pro Plan लें। (Demo Mode में 5 Free सवाल हैं)'
+    });
+    renderChatMessages();
+    return;
   }
-  e.target.value = '';
-  await loadPageData('photos');
-  render();
-  showToast('✅ Photos uploaded');
-};
-window.triggerDocUpload = () => document.getElementById('doc-input')?.click();
-window.handleDocUpload = async (e) => {
-  const files = Array.from(e.target.files);
-  for(const file of files) {
-    if(file.size > 50*1048576) { showToast(file.name+' too large'); continue; }
-    const data = await readFile(file);
-    const id = uid();
-    await dbSet('doc:'+id, { id, name: file.name, type: file.type, size: file.size, data, ts: Date.now(), uploader: 'SK Team', uploaderId: 'sk-team' });
-    const ids = await dbGet('ids:docs')||[];
-    await dbSet('ids:docs', [...ids, id]);
-  }
-  e.target.value = '';
-  await loadPageData('docs');
-  render();
-  showToast('✅ Docs uploaded');
-};
-window.downloadDoc = (id) => {
-  const d = S.docs.find(x=>x.id===id);
-  if(!d) return;
-  const a = document.createElement('a');
-  a.href = d.data;
-  a.download = d.name;
-  a.click();
-};
-window.sendMsg = async () => {
-  const inp = document.getElementById('chat-input');
-  if(!inp || !inp.value.trim()) return;
-  const text = inp.value.trim();
-  inp.value = '';
-  const msg = { id: uid(), text, sender: 'SK Team', senderId: 'sk-team', ts: Date.now() };
-  const existing = await dbGet('messages')||[];
-  await dbSet('messages', [...existing, msg]);
-  S.msgs = [...existing, msg];
-  await loadPageData('chat');
-  render();
-  const el = document.getElementById('chat-msgs');
-  if(el) el.scrollTop = el.scrollHeight;
-};
-window.doLogout = () => { S.page='home'; render(); showToast('👋 See you soon!'); };
-window.openViewer = (id) => {
-  const p = S.photos.find(x=>x.id===id);
-  if(!p) return;
-  const overlay = document.createElement('div');
-  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:999;display:flex;align-items:center;justify-content:center;flex-direction:column';
-  overlay.innerHTML = `<img src="${p.data}" style="max-width:90%;max-height:80vh;border-radius:8px"><button style="margin-top:16px;padding:8px 20px;border-radius:30px;border:none;background:white;font-weight:700;cursor:pointer" onclick="this.parentElement.remove()">Close</button>`;
-  document.body.appendChild(overlay);
-};
-
-// ─── HELPERS ───
-function readFile(file) {
-  return new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(file); });
-}
-function showToast(msg) { S.toast = msg; render(); }
-function fmtSize(b) {
-  if(b > 1048576) return (b/1048576).toFixed(1)+' MB';
-  if(b > 1024) return (b/1024).toFixed(0)+' KB';
-  return b+' B';
+  
+  aiPromptCount++;
+  
+  // Simulate AI response (using local logic)
+  const response = generateAIResponse(userMessage);
+  
+  setTimeout(() => {
+    chatMessages.push({
+      type: 'ai',
+      text: response
+    });
+    renderChatMessages();
+  }, 500);
 }
 
-// ─── INIT ───
-(async () => {
-  await loadPageData('home');
-  await loadApks();
-  await loadPlanner();
-  await loadNews();
-  render();
-  // Schedule 1 AM news update
-  scheduleNewsUpdate();
-  const now = new Date();
-  const msTo1AM = new Date(now.getFullYear(), now.getMonth(), now.getDate()+1, 1, 0, 0) - now;
-  setTimeout(() => { render(); }, msTo1AM > 0 ? msTo1AM : 24*60*60*1000);
-})();
+function generateAIResponse(question) {
+  const q = question.toLowerCase();
+  
+  if (q.includes('namaste') || q.includes('hello') || q.includes('hi')) {
+    return 'नमस्ते! 👋 मैं ExamGPT हूँ, आपका AI Study Partner। क्या मैं आपकी मदद कर सकता हूँ?';
+  }
+  if (q.includes('math') || q.includes('calculate') || q.includes('equation')) {
+    return '📐 Math Problem के लिए:\n\nक्या आप specific question बताएंगे? मैं आपको step-by-step solve करने में मदद करूंगा। (Algebra, Geometry, Calculus?)';
+  }
+  if (q.includes('physics')) {
+    return '🔬 Physics में अक्सर लोग को trouble आती है:\n\n✓ Newton\'s Laws\n✓ Energy & Motion\n✓ Waves & Light\n\nकौन सा topic चाहिए?';
+  }
+  if (q.includes('study') || q.includes('padhai')) {
+    return '📚 Study Tips:\n\n1️⃣ Daily 2 घंटे dedicated study करें\n2️⃣ Notes बनाते हुए पढ़ें\n3️⃣ PYQ Papers solve करें\n4️⃣ अपने mistakes को repeat न करें\n5️⃣ हर subject को balance रखें\n\nक्या कोई specific subject मे problem है?';
+  }
+  if (q.includes('exam') || q.includes('exam tips')) {
+    return '✅ Exam Preparation:\n\n📋 Syllabus को 70% तक cover करें\n📝 Regular revision करते रहें\n🧪 Mock tests दें\n⏰ Time management practice करें\n😴 Exam से पहले अच्छी नींद लें\n\nExtra help चाहिए?';
+  }
+  
+  return '🤔 आपका सवाल अच्छा है! मैं यह समझ रहा हूँ:\n\n"' + question + '"\n\n😊 कृपया ज्यादा विवरण दें या कोई सवाल पूछें - math, science, history, general knowledge, या study tips के बारे में।';
+}
+
+// ===== EXAMGPT PAGE =====
+function renderExamGPT(container) {
+  container.innerHTML = `
+    <div style="text-align: center; padding: 20px 0;">
+      <h1 style="font-size: 32px; font-weight: 900; color: #6c5ce7;">ExamGPT</h1>
+      <p style="color: #64748b; margin-top: 8px;">AI से पढ़ाई करो — हिंदी में! 🇮🇳</p>
+    </div>
+
+    <div style="background: #ede9fe; border-left: 4px solid #6c5ce7; padding: 14px 16px; margin: 16px 0; border-radius: 8px;">
+      <strong style="color: #4c1d95; display: block; margin-bottom: 4px;">👋 स्वागत है!</strong>
+      <span style="color: #6d28d9; font-size: 13px;">अपना subject चुनें और शुरू करो। सब कुछ Free है!</span>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <div style="font-size: 15px; font-weight: 800; color: #4c1d95; margin-bottom: 12px;">📚 Subjects</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        ${SUBJECTS.map(subject => `
+          <button class="card-sm" style="flex: 0 1 calc(50% - 4px);">
+            ${subject}
+          </button>
+        `).join('')}
+      </div>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <div style="font-size: 15px; font-weight: 800; color: #4c1d95; margin-bottom: 12px;">🚀 Features</div>
+      <div class="g2">
+        <div class="card-sm">
+          <div style="font-size: 20px; margin-bottom: 6px;">🤖</div>
+          <div style="font-size: 12px; font-weight: 600;">AI Doubt Solver</div>
+        </div>
+        <div class="card-sm">
+          <div style="font-size: 20px; margin-bottom: 6px;">📝</div>
+          <div style="font-size: 12px; font-weight: 600;">Notes Library</div>
+        </div>
+        <div class="card-sm">
+          <div style="font-size: 20px; margin-bottom: 6px;">📄</div>
+          <div style="font-size: 12px; font-weight: 600;">PYQ Papers</div>
+        </div>
+        <div class="card-sm">
+          <div style="font-size: 20px; margin-bottom: 6px;">✅</div>
+          <div style="font-size: 12px; font-weight: 600;">Mock Tests</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-p btn-full" style="padding: 14px;" onclick="goPage('chat')">💬 Chat करें AI से</button>
+  `;
+}
+
+// ===== LOGOUT =====
+function doLogout() {
+  if (confirm('क्या आप logout करना चाहते हैं?')) {
+    localStorage.clear();
+    showToast('Logged Out!');
+    location.reload();
+  }
+}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  goPage('home');
+  
+  // Show AI bot tip
+  setTimeout(() => {
+    showToast('💬 Chat से AI Bot को टेस्ट करें!');
+  }, 1000);
+});
 </script>
 </body>
 </html>
